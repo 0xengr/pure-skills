@@ -52,11 +52,11 @@ Create only what is missing or materially outdated, keeping each file concise:
 - `docs/QUALITY.md` — definition of done, measurable constraints, ratchets, test expectations.
 - `AGENTS.md` — workspace map: how to run tests/build/lint, pointers to docs, approval boundaries.
 
-Templates are in [artifact templates](references/artifact-templates.md). Keep `AGENTS.md` short and link to the docs.
+Templates are in [artifact templates](references/artifact-templates.md). Keep `AGENTS.md` short and link to the docs. Write `docs/SECURITY.md` with `Status: draft` until the owner confirms it; set `Status: approved` only after explicit owner approval and keep unresolved points marked `(assumed)`.
 
 ## Step 4 — write the spec
 
-For non-trivial work, write `docs/specs/<slug>.md` with:
+For non-trivial work, write `docs/specs/<slug>.md` with `Status: draft` and:
 
 - Problem and desired outcome.
 - Users/affected callers and current behavior (for changes).
@@ -69,9 +69,17 @@ For non-trivial work, write `docs/specs/<slug>.md` with:
 
 Use the spec template in [artifact templates](references/artifact-templates.md).
 
+Run folder: `.pure/runs/<spec-slug>/`, where `<spec-slug>` matches the spec basename (or a short kebab-case task slug when there is no spec). Reuse it across the lifecycle. Write `state.md` there with `Spec`, `Plan`, `Commit`, `Gate`, `Status`, `Pending decision`, and `Next skill`; at this point record `Gate: intent`, `Status: waiting-human`, `Pending decision: spec approval`, `Next skill: pure-plan`.
+
 ## Step 5 — intent gate
 
-Present the spec summary, ask for explicit approval, and stop. After approval, route to `pure-plan`. Do not start coding in the same turn as writing the spec.
+Present the spec summary, ask for explicit approval, and stop. Only after the user explicitly says yes:
+
+1. Replace `Status: draft` with `Status: approved` in `docs/specs/<slug>.md`.
+2. Update `state.md`: `Status: active`, `Pending decision: none`, `Next skill: pure-plan`.
+3. Route to `pure-plan`.
+
+If the user declines or asks for changes, keep `Status: draft`, revise, and ask again. Never mark approved from silence, implied consent, or a summary that merely "looks good" without an explicit yes. A downstream skill must stop if the spec is missing or its `Status` is not `approved`. Do not start coding in the same turn as writing the spec.
 
 ## Rationalization table
 
@@ -82,6 +90,7 @@ Present the spec summary, ask for explicit approval, and stop. After approval, r
 | "Adding these nice-to-haves won't hurt." | Capture non-goals. Unrequested scope is a defect. |
 | "I'll just assume the stack." | Ask the one decision that cannot be discovered. |
 | "This is urgent." | The spec can be short; the approval gate stays. |
+| "They said it sounds good; mark it approved." | Only an explicit yes changes `Status: draft` to `Status: approved` on disk. |
 
 ## Red flags
 
@@ -93,9 +102,9 @@ Present the spec summary, ask for explicit approval, and stop. After approval, r
 
 ## Handoff
 
-After approval, state the spec path and hand off:
+After approval is written to the file, state the spec path and hand off:
 
 ```text
-Spec: docs/specs/<slug>.md (approved)
+Spec: docs/specs/<slug>.md (Status: approved)
 Next skill: pure-plan
 ```

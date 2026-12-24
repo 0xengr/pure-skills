@@ -22,24 +22,21 @@ Maintenance work is a bounded experiment, not an open-ended cleanup. Choose one 
 
 ## Procedure
 
+Run folder: `.pure/runs/<spec-slug>/`, where `<spec-slug>` matches `docs/specs/<slug>.md` or is a short kebab-case task slug when there is no spec. Reuse it across the lifecycle. Update `state.md` (`Spec`, `Plan`, `Commit`, `Gate: maintenance`, `Status`, `Pending decision`, `Next skill`) at start and handoff.
+
 1. **Select one playbook** from `references/playbooks.md`: flaky tests, dependency updates, security re-audit, dead code, docs drift, CI/performance/bundle.
-2. **Write the scope** in `.pure/runs/<run-id>/maintenance.md`:
-   - repository, branch, commit,
-   - playbook and target metric,
-   - allowed paths/areas and explicit non-goals,
-   - time/change budget and stop conditions,
-   - baseline measurement (command, result, noise/uncertainty).
+2. **Write the scope** in `.pure/runs/<spec-slug>/maintenance.md` using the fixed [maintenance report template](references/playbooks.md): start with `Verdict: pending | Improved | No change | Reverted | Blocked` and `Commit` (full SHA or working tree), then repository, branch, playbook, target metric, threshold, allowed paths, non-goals, budget/stop conditions, baseline, after, verified, changed files, deferrals, and follow-ups. Use `Verdict: pending` and `Verified: no` until after-evidence is collected.
 3. **Confirm guardrails:** full baseline test suite state; no unrelated upgrades/refactors; no auto-merge of high-risk changes; ask approval before destructive or externally visible actions.
 4. **Make the smallest change** that could move the metric. Prefer one logical change per run (for dependency upgrades: one package per PR/commit where practical).
-5. **Verify:** re-run the metric and required test suite; compare with baseline. Revert if improvement is within noise or regressions appear.
-6. **Record after-evidence and follow-ups** (deferred work, new risks, next actions). Open a PR/commit only if the repository workflow expects it; do not push without permission.
+5. **Verify:** re-run the metric and required test suite; compare with baseline. Revert if improvement is within noise or regressions appear. `pure-verify` and `pure-review` read `maintenance.md` as criteria for maintenance tasks.
+6. **Record after-evidence and follow-ups** and replace `Verdict: pending` with the final `Verdict` while setting `Verified: yes | no` in `maintenance.md` (deferred work, new risks, next actions). Open a PR/commit only if the repository workflow expects it; do not push without permission.
 
 ## Scheduling
 
 Use a harness scheduler when available; otherwise document the command/prompt for external cron/CI. Each scheduled prompt must include:
 
 - exact repository/branch and playbook,
-- output path `.pure/runs/<id>/`, thresholds, and stop conditions,
+- output path `.pure/runs/<spec-slug>/`, thresholds, and stop conditions,
 - instruction to report no-op when baseline is already healthy.
 
 Do not give schedulers permission for production changes, auto-merge, or secrets access.
@@ -65,10 +62,12 @@ Do not give schedulers permission for production changes, auto-merge, or secrets
 ## Handoff
 
 ```text
+Verdict: Improved | No change | Reverted | Blocked
+Commit: <full sha or working tree>
 Maintenance playbook: <name>
 Baseline -> After: <metric>
-Verified: yes/no
+Verified: yes | no
 Changed: <summary/files>
 Deferred: <follow-ups or none>
-Report: .pure/runs/<run-id>/maintenance.md
+Report: .pure/runs/<spec-slug>/maintenance.md
 ```

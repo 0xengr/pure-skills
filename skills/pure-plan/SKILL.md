@@ -16,9 +16,9 @@ Plan only after the intent gate. Every slice must be independently verifiable an
 
 ## Preconditions
 
-1. An approved spec exists (usually `docs/specs/<slug>.md`), or the task is small enough for `pure-flow`'s shortcut.
+1. A spec exists at `docs/specs/<slug>.md` with `Status: approved` on disk, or the task is small enough for `pure-flow`'s shortcut.
 2. Read the spec, repo instructions, `docs/DESIGN.md`, `docs/QUALITY.md`, constraints, and the relevant code seams.
-3. If the spec is missing or unapproved for non-trivial work, stop and use `pure-grill`.
+3. If the spec is missing, its `Status` is missing/`draft`, or it is unapproved for non-trivial work, stop and use `pure-grill`. Do not treat a chat claim of approval as file approval.
 
 ## Slice design rules
 
@@ -41,12 +41,20 @@ See [plan format](references/plan-format.md) for the exact fields.
    - No slice is ambiguous or missing a verification command.
    - Types/interfaces between slices line up.
    - No hidden refactor or out-of-scope work.
-4. Write `docs/plans/<slug>.md` including source spec, slice table, dependency edges, out-of-scope, stop conditions, and execution mode.
-5. Present a compact summary and ask for approval. Stop.
+4. Write `docs/plans/<slug>.md` with `Status: draft`, source spec, slice table (every slice starts `Status: todo` with unchecked acceptance boxes), dependency edges, out-of-scope, stop conditions, and execution mode.
+5. Present a compact summary and ask for explicit approval. Stop.
+
+Run folder: `.pure/runs/<spec-slug>/`, where `<spec-slug>` matches the spec basename (or a short kebab-case task slug when there is no spec). Reuse it across the lifecycle. Update `state.md` there (fields: `Spec`, `Plan`, `Commit`, `Gate`, `Status`, `Pending decision`, `Next skill`). After drafting the plan, record `Gate: plan`, `Status: waiting-human`, `Pending decision: plan approval`, `Next skill: pure-build`.
 
 ## Gate: plan approval
 
-Do not start implementation until the user approves the plan (or explicitly delegates approval of low-risk details). Once approved, route to `pure-build`. If new facts invalidate the plan mid-build, stop and update the plan with the user; never silently overwrite an incomplete plan.
+Do not start implementation until the user explicitly approves the plan (or explicitly delegates approval of low-risk details). Only after an explicit yes:
+
+1. Replace `Status: draft` with `Status: approved` in `docs/plans/<slug>.md`.
+2. Update `state.md`: `Status: active`, `Pending decision: none`, `Next skill: pure-build`.
+3. Route to `pure-build`.
+
+If the user declines or asks for changes, keep `Status: draft`, revise, and ask again. A downstream skill must stop if the plan is missing or its `Status` is not `approved`. If new facts invalidate the plan mid-build, stop, reset the plan to `Status: draft`, update `state.md` to `Status: waiting-human` with the pending decision, update the plan with the user, and get explicit re-approval; never silently overwrite or re-approve an incomplete plan.
 
 ## Execution mode
 
@@ -60,6 +68,7 @@ If the harness supports fresh-context helpers and worktrees, the user may choose
 | "I'll figure out dependencies as I go." | Explicit edges prevent rework and unsafe parallelism. |
 | "One big slice is simpler." | Large slices hide risk and make review impossible; split vertically. |
 | "I'll include a cleanup refactor in this slice." | Out-of-scope refactors go to non-goals or a separate slice. |
+| "They said 'go ahead' before; the plan is approved." | Set `Status: approved` only after the explicit yes for this plan; otherwise stop. |
 
 ## Red flags
 
@@ -72,7 +81,7 @@ If the harness supports fresh-context helpers and worktrees, the user may choose
 ## Handoff
 
 ```text
-Plan: docs/plans/<slug>.md (approved)
+Plan: docs/plans/<slug>.md (Status: approved)
 Slices: <count>
 Next skill: pure-build
 ```

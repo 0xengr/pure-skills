@@ -52,3 +52,4 @@ S1 -> S2 -> S3
 - Each slice has at least one test that would fail without the slice.
 - Each verification command exists in the repository or CI config.
 - No slice is "refactor everything"; unrelated refactors are separate or out of scope.
+- Write the plan as `Status: draft`; change it to `Status: approved` only after explicit user approval. `pure-build` sets one slice to `Status: in-progress`, ticks completed acceptance checkboxes (slice and matching spec criteria), and sets `Status: done` only after required checks pass fresh; failed verification reopens it to `in-progress`. All other slices stay `Status: todo`.

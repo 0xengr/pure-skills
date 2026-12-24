@@ -6,7 +6,7 @@ For onboarding, release gates, or periodic reviews. Scope and budget are explici
 
 - Read threat model, prior findings/baselines, docs, manifests, deployment/config files.
 - Map: product/stack, principals/controls, entry surfaces and sinks, external integrations, data stores, background jobs, client surfaces.
-- Write `architecture.md` (≤1,000 words) under `.pure/runs/<id>/security/`.
+- Write `architecture.md` (≤1,000 words) under `.pure/runs/<spec-slug>/security/`.
 - Create a **coverage ledger**: units = surface × trust boundary × subsystem × relevant attack class. Record in-scope, excluded, and budgeted units.
 
 ## 2. Unit hunting
@@ -35,14 +35,16 @@ For onboarding, release gates, or periodic reviews. Scope and budget are explici
 
 ## 6. Reporting
 
-Produce:
+Required files under `.pure/runs/<spec-slug>/security/`:
 
+- `threat-model.md` when no owner threat model exists or the model changes (`Status: draft`, marked `(assumed)` until owner promotion),
 - `findings.json` (only valid records; see contract),
-- `report.md` with sections: Findings, Hardening notes (optional non-findings), Facts for owners (deployment/config assumptions), Rejected/not-security,
+- `report.md` starting with `Verdict`, `Gate`, `Commit` (full head SHA), and `Base` (full base SHA), then Findings, Hardening notes (optional non-findings), Facts for owners (deployment/config assumptions), Rejected/not-security, and Gaps,
 - `coverage.md` with examined/deferred/excluded units and explicit gaps,
-- `run.md` with mode, scope, commit, budget, verifier independence, limitations.
+- `run.md` with mode, scope, full commit/base SHAs, budget, verifier independence, limitations, gaps, and verdict/gate mapping,
+- `architecture.md` and the durable baseline at `docs/SECURITY_BASELINE.json` (with a run-folder `baseline.json` snapshot).
 
-Incremental reruns: use stable fingerprints/baselines; re-review changed units; keep old findings unless status changes; do not re-report rejected claims without new evidence.
+Incremental reruns: use stable fingerprints/baselines; re-review changed units; keep old findings unless status changes; do not re-report rejected claims without new evidence. A confirmed critical/high finding is open until verify-findings confirms remediation; `needs_validation` or coverage gaps produce `INCOMPLETE`.
 
 ## Budget and stop rules
 

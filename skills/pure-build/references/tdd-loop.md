@@ -31,8 +31,10 @@
 
 ## Evidence
 
-After the slice, note in `.pure/runs/<run-id>/evidence.md`:
+After the slice, append a `## Slice build evidence — <slice>` section to `.pure/runs/<spec-slug>/evidence.md` (same run folder as the spec lifecycle) with:
 
 - tests added and the command/output showing they failed before the fix,
 - final full-suite/typecheck/lint/build output,
 - commit SHA if committed.
+
+Never overwrite earlier entries or `pure-verify`-owned sections. If the file does not exist, create it starting with `Verdict: Not verified` and `Commit: <full sha or working tree>`; only `pure-verify` updates the overall verdict after fresh verification. If verification fails after a slice was marked `done`, set the slice back to `Status: in-progress` and untick acceptance criteria that no longer pass.

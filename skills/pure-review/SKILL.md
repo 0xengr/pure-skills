@@ -22,7 +22,7 @@ Review the change, not the author's summary. Pin a fixed commit range, read the 
 
 ## Step 1 — fix the review target
 
-1. Confirm base and head (branch, SHAs, or PR range). If unclear, ask.
+1. Confirm base and head and resolve their full commit SHAs (record `Base` = base SHA and `Commit` = head SHA). If unclear, ask.
 2. Inspect the diff and confirm it is non-empty.
 3. Note uncommitted changes separately; review what is actually in the range.
 4. If the harness supports fresh-context helpers, dispatch a read-only reviewer (or independent reviewers per axis) with only the diff, spec, and repo docs. If not, do a read-only pass from those artifacts — do not rely on implementation reasoning.
@@ -32,6 +32,7 @@ Review the change, not the author's summary. Pin a fixed commit range, read the 
 - **Spec:** `docs/specs/<slug>.md` or linked issue. Missing spec? Say so; infer intent from the change request only as a labeled assumption.
 - **Repo standards:** `AGENTS.md`, `docs/DESIGN.md`, `docs/QUALITY.md`, linter/formatter config, nearby code conventions.
 - **Security context:** `docs/SECURITY.md`, threat-model invariants, changed dependencies/config/auth paths.
+- **Prior task artifacts:** `.pure/runs/<spec-slug>/debug.md` for repairs and `maintenance.md` for maintenance changes; read them for reproduction/root-cause or baseline/after criteria.
 
 ## Step 3 — review four axes
 
@@ -57,7 +58,7 @@ Every finding needs: severity, file:line (or file/symbol), what is wrong, why it
 
 ## Step 5 — report and fix loop
 
-Write `.pure/runs/<run-id>/review.md` with verdict, findings grouped by severity, checks reviewed, and gaps.
+Write `.pure/runs/<spec-slug>/review.md` using the report template in [severity rules](references/severity.md). The report starts with the verdict, `Commit` (full head SHA), and `Base` (full base SHA), followed by findings grouped by severity, checks reviewed, and gaps. Run folder: `<spec-slug>` matches the spec basename, or a short kebab-case task slug when there is no spec; reuse the same folder across the lifecycle. Update `state.md` with `Gate: review`, `Status`, `Pending decision`, `Next skill`, and commit SHA.
 
 - **BLOCK** if any Critical/Required finding.
 - **APPROVE WITH NOTES** if only Optional/Nit findings.
@@ -88,8 +89,10 @@ Reviewers do not edit code unless the user explicitly asks for fixes in the same
 ## Handoff
 
 ```text
-Review: APPROVE | APPROVE WITH NOTES | BLOCK
+Verdict: APPROVE | APPROVE WITH NOTES | BLOCK
+Commit: <full head sha>
+Base: <full base sha>
 Findings: <n Critical, n Required, n Optional, n Nit>
-Report: .pure/runs/<run-id>/review.md
+Report: .pure/runs/<spec-slug>/review.md
 Next: pure-secure (if high-risk) | pure-ship | pure-build (fixes)
 ```

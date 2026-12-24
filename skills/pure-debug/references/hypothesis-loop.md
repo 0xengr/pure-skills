@@ -1,9 +1,12 @@
 # Hypothesis loop
 
-Use this lightweight ledger while debugging (`.pure/runs/<id>/debug.md`):
+Required debugging ledger: `.pure/runs/<spec-slug>/debug.md`, where `<spec-slug>` matches `docs/specs/<slug>.md` or is a short kebab-case task slug when there is no spec. Create it at Step 1 and keep it current; `pure-verify` and `pure-review` read it. It starts with status and commit SHA:
 
 ```markdown
 # Debug: <symptom>
+
+Status: investigating | blocked | fixed
+Commit: <full sha or working tree>
 
 ## Reproduction command
 `<command>`
@@ -36,7 +39,8 @@ Full suite: command + result
 - Instrument boundaries (inputs/outputs at module, service, process, or storage edges), not every line.
 - For time/state bugs, record sequence and timestamps; for concurrency bugs, favor deterministic reproductions (seeds, barriers, fake clocks).
 - Redact secrets from commands, logs, and repro files.
-- After three failed hypotheses/fix attempts, pause and escalate with the table above.
+- Set overall `Status` to `investigating`, `blocked`, or `fixed`; a fresh session resumes from this file and `state.md`.
+- After three failed hypotheses/fix attempts, set `Status: blocked`, pause, and escalate with the table above.
 
 ## Escalation message shape
 

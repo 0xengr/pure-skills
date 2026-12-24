@@ -56,8 +56,17 @@ Severity follows demonstrated impact, never the category name:
 ## Fingerprints and baseline
 
 - Fingerprint = stable identifier from root cause + vulnerable location + category (not line numbers alone, so moving code does not duplicate findings). Use a short deterministic hash.
-- Baseline stores confirmed/known findings and their fingerprints; diff/audit outputs suppress known findings without re-blocking unless the path worsened or was reopened.
-- Verify supplied baseline ids actually exist before trusting suppression; malformed baseline fails closed.
+- The durable baseline is `docs/SECURITY_BASELINE.json`. It stores only verified findings that are owner-accepted residual risk or verified remediated, with stable fingerprints; never store open critical/high findings, `needs_validation` items, or unverified candidates. Update it only after `verify-findings` confirms remediation/acceptance.
+- Diff/audit outputs suppress known base-baseline findings without re-blocking unless the path worsened or was reopened. Diff review reads the baseline from the merge base, never the PR head, so a PR cannot suppress its own findings.
+- Verify supplied baseline ids actually exist before trusting suppression; an absent base baseline is an empty baseline (no suppressions), while an unreadable or malformed baseline fails closed (`INCOMPLETE`).
+
+## Report gate mapping
+
+- `BLOCK` / gate `block`: any confirmed, unresolved ("open") finding with severity `critical` or `high`.
+- `INCOMPLETE` / gate `incomplete`: no blocking finding, but any in-scope `needs_validation`, malformed/missing output, or required coverage gap.
+- `PASS` / gate `pass`: complete required coverage with no confirmed critical/high open finding; medium/low findings are recorded as residual risk.
+- `N/A`: security review not applicable.
+- Rejected findings never block; `needs_validation` is never treated as clean.
 
 ## Remediation handoff
 

@@ -2,13 +2,14 @@
 
 ## Ship record template
 
-Write `.pure/runs/<run-id>/ship.md`:
+Write `.pure/runs/<spec-slug>/ship.md` (spec basename, or short kebab-case task slug if no spec):
 
 ```markdown
 # Ship: <release/version>
 
+Verdict: GO | GO WITH CONDITIONS | NO-GO
+Commit: <full release commit sha>
 Date: YYYY-MM-DD
-Commit: <sha>
 Environment: <staging|production>
 Prepared by: <agent/session>
 
@@ -17,9 +18,9 @@ Prepared by: <agent/session>
 | Gate | Status | Evidence |
 |---|---|---|
 | CI parity | pass/fail/unverified | <run link or ledger path> |
-| Verification (pure-verify) | pass/fail/unverified | .pure/runs/<id>/evidence.md |
-| Review (pure-review) | pass/fail/unverified | .pure/runs/<id>/review.md |
-| Security (pure-secure) | pass/fail/n/a | .pure/runs/<id>/security/ |
+| Verification (pure-verify) | pass/fail/unverified | .pure/runs/<spec-slug>/evidence.md |
+| Review (pure-review) | pass/fail/unverified | .pure/runs/<spec-slug>/review.md |
+| Security (pure-secure) | pass/block/incomplete/n/a | .pure/runs/<spec-slug>/security/ |
 | Rollback | pass/fail/unverified | <steps/link> |
 | Observability | pass/fail/unverified | <dashboard/alert names> |
 | Docs/changelog | pass/fail/unverified | <file links> |
@@ -48,9 +49,11 @@ Prepared by: <agent/session>
 - Monitoring window: ...
 - Result: ...
 
-## Decision
-GO | GO WITH CONDITIONS | NO-GO
+## Human decision
+Decision: GO | GO WITH CONDITIONS | NO-GO — accepted by <human, date>
 ```
+
+The report starts with `Verdict` and full `Commit` SHA. Before recommending GO, compare `Commit` in `evidence.md`, `review.md`, and `security/report.md` with the release SHA; reject any missing, stale, or mismatched report. `Verdict` is the readiness recommendation; the human release owner's explicit decision is recorded under `Human decision`.
 
 ## Guidance
 
