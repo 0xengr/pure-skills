@@ -22,15 +22,20 @@ Shipping is a gate, not a formality. A release is ready only when required check
 
 ## Preconditions
 
-Gather existing evidence before repeating work:
+Run folder: `.pure/runs/<spec-slug>/` (spec basename, or a short kebab-case task slug when there is no spec; reuse the same folder across the lifecycle). Gather existing evidence before repeating work:
 
-- `pure-verify` ledger (tests/typecheck/lint/build/runtime)
-- `pure-review` report
-- `pure-secure` findings/baseline for security-relevant changes
+- `evidence.md` (tests/typecheck/lint/build/runtime)
+- `review.md`
+- `security/report.md` (plus findings/baseline) for security-relevant changes
 - spec + plan + changelog/docs
 - CI results and deploy configuration
 
-If verification evidence is missing or stale, run `pure-verify` first. If critical security or review findings are open, stop.
+Resolve the full release commit SHA and check every report header:
+
+- `evidence.md` must start with `Verdict: Verified` and a `Commit` equal to the release SHA; if missing, stale, or different, run `pure-verify` first.
+- `review.md` must start with a verdict and `Commit` equal to the release SHA; reject (`NO-GO`) if it is missing, for another commit, or `BLOCK`.
+- For security-relevant changes, `security/report.md` must start with `Verdict: PASS`, `Gate: pass`, and a matching `Commit` (and `Base`). Reject (`NO-GO`) if it is missing, for another commit, `BLOCK`/`block`, or `INCOMPLETE`/`incomplete`.
+- Update `state.md` with `Gate: ship`, `Status: waiting-human`, `Pending decision: release go/no-go`, `Next skill: none`, and the release commit.
 
 ## Readiness review
 
@@ -49,16 +54,16 @@ Use [readiness checklist](references/readiness-checklist.md) and record status f
 
 ## Decision record
 
-Write `.pure/runs/<run-id>/ship.md` using [rollout and rollback](references/rollout-rollback.md). Include:
+Write `.pure/runs/<spec-slug>/ship.md` using [rollout and rollback](references/rollout-rollback.md). Include:
 
-- release identity (version, commit SHA, environment)
-- gate statuses with evidence links
+- report header with `Verdict` and full `Commit` SHA (and environment/version)
+- gate statuses with evidence links, including verified report commit SHAs
 - blocking gaps and residual risks
 - rollout steps, thresholds, monitoring window
 - rollback trigger and exact rollback steps
 - explicit **GO / GO WITH CONDITIONS / NO-GO** recommendation
 
-**NO-GO** if any blocking item lacks evidence. Ask the human to accept residual risks explicitly in writing; do not claim acceptance on their behalf.
+**NO-GO** if any blocking item lacks evidence or any required report's commit SHA is missing or does not match the release commit. Ask the human to accept residual risks explicitly in writing; do not claim acceptance on their behalf.
 
 ## After deployment (only if the user asks you to deploy/verify)
 
@@ -81,6 +86,7 @@ Write `.pure/runs/<run-id>/ship.md` using [rollout and rollback](references/roll
 
 - Deploying without a rollback step.
 - No version/commit identity in the release record.
+- Verification/review/security report missing, stale, or for a different commit.
 - Required check skipped or failing.
 - Destructive migration with no backup/compensation.
 - Temporary feature flags with no owner.
@@ -91,8 +97,9 @@ Write `.pure/runs/<run-id>/ship.md` using [rollout and rollback](references/roll
 End with the decision and next owner:
 
 ```text
-Ship decision: GO | GO WITH CONDITIONS | NO-GO
-Release: <version> @ <sha> -> <environment>
+Verdict: GO | GO WITH CONDITIONS | NO-GO
+Commit: <full sha>
+Release: <version> -> <environment>
 Blockers: <list or none>
 Conditions/residual risks: <list or none>
 Rollback: <step pointer>

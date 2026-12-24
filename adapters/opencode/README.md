@@ -41,7 +41,7 @@ For recurring maintenance, ask OpenCode in a session to create an automation wit
 
 ```text
 Use the pure-maintain skill to run the flaky-tests playbook weekly on this repository.
-Baseline from CI failures, fix root causes, write evidence to .pure/runs/<id>/maintenance.md,
+Baseline from CI failures, fix root causes, write evidence to .pure/runs/<spec-slug>/maintenance.md,
 and do not deploy or auto-merge. Report no-op when tests are already stable.
 ```
 

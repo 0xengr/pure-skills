@@ -16,6 +16,8 @@ metadata:
 
 ## Step 1 — define the symptom
 
+Run folder: `.pure/runs/<spec-slug>/`, where `<spec-slug>` is the spec basename or a short kebab-case task slug when there is no spec. Reuse it across the lifecycle. Create/update `debug.md` using [hypothesis loop](references/hypothesis-loop.md) with `Status: investigating` and `Commit` (full SHA or working tree), and update `state.md` (`Spec`, `Plan`, `Commit`, `Gate: debug`, `Status`, `Pending decision`, `Next skill: pure-verify`).
+
 Capture the exact failure:
 
 - command/request/input that triggers it,
@@ -48,21 +50,21 @@ If no such loop exists, stop and ask for access/artifacts/sample input. Do not t
 1. Read the actual error and stack/logs carefully.
 2. Inspect recent changes (`git diff/log`) and compare with a working case/version.
 3. Trace data and control flow across component boundaries, logging at boundaries rather than guessing.
-4. List 3–5 falsifiable hypotheses with a predicted observation for each.
+4. List 3–5 falsifiable hypotheses with a predicted observation for each in `debug.md`.
 5. Test one variable at a time; record what each experiment showed.
 6. Stop when evidence shows the cause of the observed failure — not merely a contributing factor.
 
-**Three-strike rule:** if three hypotheses or fix attempts fail, stop. Summarize evidence, list what was ruled out, and ask the user to challenge assumptions, check environment/access, or revisit architecture. Do not keep guessing.
+**Three-strike rule:** if three hypotheses or fix attempts fail, set `debug.md` to `Status: blocked`, update `state.md` to `Status: blocked` with the needed owner input, stop, summarize evidence, list what was ruled out, and ask the user to challenge assumptions, check environment/access, or revisit architecture. Do not keep guessing.
 
 ## Step 5 — fix with a regression test
 
-1. Add a regression test that fails for the exact bug before the fix (observe red).
+1. Add a regression test that fails for the exact bug before the fix (observe red) and record it in `debug.md`.
 2. Make the smallest change that addresses the root cause.
-3. Run the regression test, related tests, and the full required suite (typecheck/lint/build).
+3. Run the regression test, related tests, and the full required suite (typecheck/lint/build); record the green result in `debug.md`.
 4. Remove temporary instrumentation; keep logs/guards only if they are intentional and safe.
-5. Run `pure-verify`.
+5. Set `debug.md` to `Status: fixed` and run `pure-verify`. If verification fails, set it back to `Status: investigating` and continue; keep the commit SHA current.
 
-If blocked without a root cause, report: reproduction status, experiments run, evidence, ruled-out causes, needed access/artifact. Never present a speculative patch as verified.
+If blocked without a root cause, set `Status: blocked` and report in `debug.md` and chat: reproduction status, experiments run, evidence, ruled-out causes, needed access/artifact. Never present a speculative patch as verified.
 
 ## Rationalization table
 
@@ -84,4 +86,4 @@ If blocked without a root cause, report: reproduction status, experiments run, e
 
 ## Handoff
 
-After green, run `pure-verify`. If the fix changes public behavior, include docs/spec update notes.
+After green, ensure `.pure/runs/<spec-slug>/debug.md` records `Status: fixed`, `Commit`, reproduction, root cause, and red/green regression evidence, update `state.md` (`Next skill: pure-verify`), and run `pure-verify`. `pure-verify` and `pure-review` read `debug.md` as input. If the fix changes public behavior, include docs/spec update notes.

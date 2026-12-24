@@ -16,9 +16,11 @@ metadata:
 
 ## Preconditions
 
-- An approved slice from `docs/plans/<slug>.md` (or an explicit small task under `pure-flow`'s shortcut).
-- If non-trivial work has no approved plan, stop and use `pure-plan`.
+- `docs/plans/<slug>.md` has `Status: approved` on disk and a slice has `Status: todo` (or `in-progress`) with dependencies `done`; or the task is an explicit small task under `pure-flow`'s shortcut.
+- If a plan is missing, its `Status` is missing/`draft`, or the spec is not approved, stop and use `pure-plan` (or `pure-grill`). Do not treat chat approval as file approval.
 - If the task is diagnosing a bug/failure, use `pure-debug` instead.
+
+Run folder: `.pure/runs/<spec-slug>/`, where `<spec-slug>` matches the spec basename (or a short kebab-case task slug when there is no spec). Reuse it across the lifecycle. Update `state.md` there (`Spec`, `Plan`, `Commit`, `Gate`, `Status`, `Pending decision`, `Next skill`) at start and handoff.
 
 ## Step 1 — discover and check the baseline
 
@@ -46,7 +48,7 @@ No feature beyond what proves the skeleton end-to-end. See [walking skeleton](re
 
 ## Step 3 — implement one slice test-first
 
-Follow [TDD loop](references/tdd-loop.md):
+Select a slice whose dependencies are `done`, set its plan field to `Status: in-progress`, and record `Gate: build`, `Status: active`, `Next skill: pure-verify` in `state.md` before editing. Follow [TDD loop](references/tdd-loop.md):
 
 1. Re-read the slice acceptance criteria and interfaces it produces/consumes.
 2. Confirm the test seam with the user only if it is a new public interface and ambiguous.
@@ -55,9 +57,10 @@ Follow [TDD loop](references/tdd-loop.md):
 5. Write the minimal implementation to pass.
 6. Run the targeted test, then the full suite plus typecheck/lint/build.
 7. Refactor only while green; never mix unrelated cleanup into the slice.
-8. Record evidence in the run ledger and make an atomic commit if the repo workflow expects commits. Do not push without permission.
+8. Record evidence in the run ledger (append-only; see [TDD loop](references/tdd-loop.md)) and make an atomic commit if the repo workflow expects commits. Do not push without permission.
+9. Only after the slice acceptance criteria and required checks pass fresh, tick its acceptance checkboxes (and matching spec criteria it fulfills) in the plan/spec and set the slice `Status: done`. Otherwise leave it `Status: in-progress`.
 
-Stop the slice when its acceptance criteria and required checks pass. Do not start the next slice automatically; route through `pure-verify`.
+Stop the slice when its acceptance criteria and required checks pass. Do not start the next slice automatically; update `state.md` and route through `pure-verify`. If verification fails, follow the return to `pure-build`, reopen the slice to `Status: in-progress`, and untick any acceptance criteria that are no longer proven before fixing.
 
 ## Prohibitions
 
@@ -67,6 +70,7 @@ Stop the slice when its acceptance criteria and required checks pass. Do not sta
 - Committing secrets, real `.env` files, or unrelated changes.
 - Refactoring unrelated code or expanding scope beyond the slice.
 - Claiming success without reading command output and exit codes.
+- Marking a slice `done` or ticking criteria before the required checks pass fresh.
 
 ## Stop and escalate
 
@@ -95,7 +99,8 @@ Stop and report with evidence when:
 - "Passes locally" with no command output recorded.
 - Many files changed without plan update.
 - Commit includes unrelated churn.
+- Slice left `todo` while being worked on, or marked `done` before fresh checks.
 
 ## Handoff
 
-Record a brief run note in `.pure/runs/<run-id>/evidence.md` and call `pure-verify` before declaring the slice complete. Next slice returns here after verification.
+Append the slice's red/green evidence and commit SHA to `.pure/runs/<spec-slug>/evidence.md` without overwriting prior or `pure-verify` sections, update `state.md` (`Gate: evidence`, `Status: active`, `Next skill: pure-verify`), and call `pure-verify` before declaring the slice complete. Next slice returns here after verification.

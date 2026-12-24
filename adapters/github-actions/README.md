@@ -33,7 +33,7 @@ jobs:
           node-version: "22"
       - run: npx skills install --frozen-lockfile
       # Replace with your agent CLI invocation. It must load pure-review
-      # and write .pure/runs/ci/review.md, failing the job on BLOCK.
+      # and write .pure/runs/<spec-slug>/review.md, failing the job on BLOCK.
       - run: <your-agent-cli> "Use the pure-review skill to review ${{ github.event.pull_request.base.sha }}..${{ github.sha }} and fail on BLOCK."
       - uses: actions/upload-artifact@v4
         if: always()

@@ -4,9 +4,9 @@ Portable, end-to-end software delivery skills for any Agent Skills–compatible 
 
 Designed for the open [Agent Skills specification](https://agentskills.io/specification): no required harness features, no hard-coded tools, and plain-file artifacts. Optional harness adapters add conveniences without changing the core workflow.
 
-[![Animated preview of the Pure Skills interactive workflow explorer — switching entry doors and inspecting stages](assets/pure-skills-explorer.gif)](docs/workflow.html)
+[![Preview of the Pure Skills interactive workflow explorer — switching entry doors and inspecting stages](assets/pure-skills-explorer.png)](docs/workflow.html)
 
-*Animated preview — click to open the interactive workflow explorer.*
+*Interactive workflow explorer preview — click to open the live explorer.*
 
 ## Let your agent set it up
 
@@ -62,7 +62,7 @@ These commands install directly from `0xengr/pure-skills` on GitHub.
 - `docs/QUALITY.md` — definition of done and measurable constraints
 - `docs/specs/<slug>.md` — problem, acceptance criteria, non-goals
 - `docs/plans/<slug>.md` — vertical slices, dependencies, verification commands
-- `.pure/runs/<id>/` — evidence, reviews, findings, and baselines (usually ephemeral)
+- `.pure/runs/<spec-slug>/` — run state, evidence, reviews, findings, and baselines (spec basename, or a short task slug; usually ephemeral)
 
 **Three doors:**
 
@@ -136,7 +136,7 @@ Click any group below to inspect the gates, questions, and artifacts directly in
 <summary><strong>Build &amp; Verify</strong> — pure-build → pure-verify · Gate 2 · Evidence</summary>
 
 - **`pure-build`** — implements one approved slice at a time: failing test observed first, minimal code, full suite/typecheck/lint/build, atomic commits. On an empty repo, slice 1 creates the runnable skeleton and CI.
-- **`pure-verify`** — runs fresh proving commands, reads exit codes and output, writes `.pure/runs/<id>/evidence.md`, and labels anything unperformed or manual.
+- **`pure-verify`** — runs fresh proving commands, reads exit codes and output, writes `.pure/runs/<spec-slug>/evidence.md` with a top-level verdict and commit SHA, and labels anything unperformed or manual.
 - **`pure-debug`** *(repair door)* — requires a red-capable reproduction, minimization, falsifiable hypotheses, root cause, and a regression test before the fix; rejoins at `pure-verify`.
 
 </details>
@@ -248,7 +248,7 @@ Snyk may continue to rate security-audit workflows highly because of their subje
 pure-skills/
 ├── skills/<name>/SKILL.md     # canonical Agent Skills (11 self-contained folders)
 ├── adapters/                  # optional harness-specific commands/agents/CI
-├── assets/                    # workflow diagrams (SVG sources + PNGs)
+├── assets/                    # workflow diagrams (rendered PNGs)
 ├── scripts/validate-skills.mjs
 ├── tests/                     # pressure-test scenarios and fixtures
 ├── docs/                      # design, portability, authoring, agent-setup guide

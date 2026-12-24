@@ -59,6 +59,14 @@ Severity follows demonstrated impact, never the category name:
 - Baseline stores confirmed/known findings and their fingerprints; diff/audit outputs suppress known findings without re-blocking unless the path worsened or was reopened.
 - Verify supplied baseline ids actually exist before trusting suppression; malformed baseline fails closed.
 
+## Report gate mapping
+
+- `BLOCK` / gate `block`: any confirmed, unresolved ("open") finding with severity `critical` or `high`.
+- `INCOMPLETE` / gate `incomplete`: no blocking finding, but any in-scope `needs_validation`, malformed/missing output, or required coverage gap.
+- `PASS` / gate `pass`: complete required coverage with no confirmed critical/high open finding; medium/low findings are recorded as residual risk.
+- `N/A`: security review not applicable.
+- Rejected findings never block; `needs_validation` is never treated as clean.
+
 ## Remediation handoff
 
 Every actionable finding includes the smallest fix and a regression test direction. After a fix, move to `verify-findings` mode: a fresh verifier reads changed code and runs the regression test; close only when evidence passes. Do not treat "not reported again" as proof of fix.

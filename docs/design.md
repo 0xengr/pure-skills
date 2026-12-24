@@ -2,7 +2,7 @@
 
 Pure Skills is a small, portable SDLC skill suite built on four ideas:
 
-1. **Artifact memory over chat memory.** Durable decisions live in `docs/`; run evidence lives in `.pure/runs/<id>/`. Any fresh session or helper can resume from files.
+1. **Artifact memory over chat memory.** Durable decisions live in `docs/`; run state and evidence live in `.pure/runs/<spec-slug>/` (spec basename, or a short task slug). Any fresh session or helper can resume from files.
 2. **Progressive disclosure.** `SKILL.md` carries the process and gates. Detailed schemas, checklists, and authoring rules live in the skill's own `references/`.
 3. **Capability fallbacks.** Skills use fresh-context helpers, browsers, sandboxes, or schedulers when available; otherwise they do the documented weaker fallback and say so.
 4. **Evidence over claims.** Tests must be seen failing before a fix; completion requires fresh output; security findings require evidence and independent verification where possible.
@@ -48,6 +48,7 @@ The `skills` installer copies or links each skill directory individually. Theref
 | `docs/QUALITY.md` | Definition of done, constraints, ratchets |
 | `docs/specs/<slug>.md` | Approved spec for a feature/change |
 | `docs/plans/<slug>.md` | Approved slice plan |
-| `.pure/runs/<id>/` | Evidence ledger, review reports, findings, baselines |
+| `docs/SECURITY_BASELINE.json` | Durable security baseline fingerprints |
+| `.pure/runs/<spec-slug>/` | Run state, evidence ledger, review reports, findings, baselines |
 
 `.pure/` is ephemeral by default; add it to `.gitignore` unless the team wants to retain run reports.

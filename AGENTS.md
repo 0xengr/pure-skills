@@ -17,7 +17,7 @@ adapters/                    # optional harness-specific wrappers, never require
   opencode/                  # example subagents + permissions
   claude-code/, codex/, generic/, github-actions/
 docs/                        # design, portability, authoring, agent setup guide
-assets/                      # workflow diagram sources + rendered PNGs
+assets/                      # workflow diagram PNGs (explorer, pipeline, workflow map)
 scripts/validate-skills.mjs  # structural validation (run after any change)
 tests/                       # pressure-test scenarios + buggy-calc fixture
 skills.sh.json               # skills.sh repo page groupings
@@ -41,13 +41,6 @@ npx -y skills@latest list
 
 # Fixture used for pure-debug/verify scenarios (expected to fail baseline)
 cd tests/fixtures/buggy-calc && node --test
-
-# Re-render workflow diagrams when assets/*.svg change
-magick -background '#FBF7EF' -density 144 assets/pure-skills-pipeline.svg assets/pure-skills-pipeline.png
-magick -background '#FBF7EF' -density 144 assets/pure-skills-workflow.svg assets/pure-skills-workflow.png
-
-# Rebuild the animated explorer preview after capturing frames from docs/workflow.html
-magick -delay 110 -loop 0 frames/*.png -resize 1000x -colors 128 -layers Optimize assets/pure-skills-explorer.gif
 ```
 
 ## Non-negotiable repository rules
@@ -57,13 +50,13 @@ magick -delay 110 -loop 0 frames/*.png -resize 1000x -colors 128 -layers Optimiz
 - `SKILL.md` must stay under 500 lines (ideally ≤250); move detail to that skill's own `references/`. Reference files one level deep.
 - Every skill folder must be **self-contained**. Never link outside the skill folder or reference sibling skill files. Refer to other skills by ID only.
 - No harness-specific tool names as requirements in main skill bodies. Describe capabilities and give an explicit fallback when the capability is absent.
-- Skills use plain-file artifacts: durable docs in `docs/`, ephemeral run evidence in `.pure/runs/<id>/`.
+- Skills use plain-file artifacts: durable docs in `docs/`, ephemeral run evidence in `.pure/runs/<spec-slug>/` (spec basename, or a short task slug).
 - Never weaken or skip security/approval rules in skills: ask before destructive, irreversible, externally visible, or costly actions; never print secrets; never probe production.
 - Attribution: `LICENSE` and `NOTICE.md` must remain intact. If adapting text or scripts from another project, add its notice to `NOTICE.md` and keep MIT notices.
 - If you rename a skill, update every reference: `skills.sh.json`, `scripts/validate-skills.mjs`, `README.md`, `docs/`, `tests/scenarios.md`, `skills/pure-flow/` routing, `adapters/commands/`, and other skills that name it.
-- Keep the workflow diagrams in sync when workflow stages change: edit `assets/pure-skills-workflow.svg` and `assets/pure-skills-pipeline.svg`, regenerate their PNGs, and reference the PNGs in `README.md`.
+- Keep the workflow diagram PNGs in sync with the skill set when workflow stages change: update `assets/pure-skills-workflow.png` and `assets/pure-skills-pipeline.png`, and reference them in `README.md`.
 - Keep `docs/workflow.html` in sync with skill names, gates, and paths; it is the interactive workflow explorer. Test it in a browser or headless browser after changes.
-- Refresh `assets/pure-skills-explorer.gif` (animated preview shown at the top of `README.md`) when the explorer UI changes.
+- Refresh `assets/pure-skills-explorer.png` (preview shown at the top of `README.md`) when the explorer UI changes.
 - Keep `docs/agent-setup.md` accurate: it is the guide other agents follow to install this suite, so commands and agent IDs must match the current `skills` CLI.
 
 ## Editing workflow

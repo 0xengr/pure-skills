@@ -39,13 +39,15 @@ If the user names several modes, run the smallest mode that answers the question
 
 ## Common workflow
 
+Run folder: `.pure/runs/<spec-slug>/`, where `<spec-slug>` matches `docs/specs/<slug>.md` or is a short kebab-case task slug when there is no spec. Reuse it across the lifecycle. Update `state.md` (`Spec`, `Plan`, `Commit`, `Gate: security`, `Status`, `Pending decision`, `Next skill`) at start and handoff.
+
 1. **Scope:** target repo/paths, branch/commit, base commit for diffs, relevant threat model and prior baseline/findings.
-2. **Read owner context first:** `docs/SECURITY.md` or designated threat model; note assumptions and `Not wanted` behavior. If absent for an audit, draft one and mark assumptions.
+2. **Read owner context first:** `docs/SECURITY.md` or designated threat model; note assumptions and `Not wanted` behavior. If absent for an audit, draft one under the run folder with `Status: draft` and mark assumptions `(assumed)`. Run-folder drafts are never authoritative; present the draft to the owner, and only after explicit owner approval copy/merge it into `docs/SECURITY.md` with `Status: approved` (see [threat model](references/threat-model.md)).
 3. **Enumerate attack surfaces:** entry points, trust boundaries, principals, assets, sinks, deployment/runtime assumptions. Use [attack classes](references/attack-classes.md) only as a coverage prompt, not a finding generator.
 4. **Gather evidence:** source trace from entry to sink with file:line. For diff mode, focus on changed lines and their reachable callers/callees.
 5. **Verify independently:** a separate fresh-context verifier attempts to refute the finding, re-reads cited source, and reproduces in an allowed sandbox when possible. Record verdict: `confirmed`, `needs_validation`, or `rejected`.
 6. **Classify and write findings** using [finding contract](references/finding-contract.md). Stable fingerprint, exact locations, missing control, attacker path, impact, remediation, and regression test suggestion.
-7. **Baseline and report:** write outputs under `.pure/runs/<run-id>/security/`. Keep rejected findings to avoid re-reporting; carry known findings via baseline; state coverage gaps/deferred units explicitly.
+7. **Baseline and report:** write outputs under `.pure/runs/<spec-slug>/security/` per the required output contract below. Keep rejected findings to avoid re-reporting; keep the durable baseline at `docs/SECURITY_BASELINE.json`; state coverage gaps/deferred units explicitly.
 
 ## Status rules
 
@@ -75,6 +77,7 @@ If the user names several modes, run the smallest mode that answers the question
 | "The finder checked it, so it's confirmed." | Independence required; verify with a verifier who did not hunt it. |
 | "No findings from the failed reviewer run." | Malformed/incomplete output is a coverage gap; never treat as clean. |
 | "The fix looks right; close the finding." | Re-verify changed code and regression test with a fresh verifier. |
+| "The owner will probably approve the draft; copy it to docs/SECURITY.md." | Run drafts stay `Status: draft`; promote only after explicit owner approval. |
 
 ## Red flags
 
@@ -84,15 +87,36 @@ If the user names several modes, run the smallest mode that answers the question
 - Coverage gaps or deferred units hidden.
 - Secrets or live exploit payloads in reports.
 - Modifying target code during audit.
+- Promoting a run-directory threat-model draft without explicit owner approval.
 
 ## Outputs
 
-Recommended files under `.pure/runs/<run-id>/security/`:
+Required files under `.pure/runs/<spec-slug>/security/`:
 
-- `threat-model.md` (draft/update proposal; owner reviews)
-- `findings.json` and `report.md`
-- `baseline.json` (stable fingerprints)
-- `coverage.md` / `coverage-ledger.json` (for audits)
-- `run.md` (mode, scope, commit, verifier independence, gaps)
+- `report.md` — every mode. It starts with:
+  ```markdown
+  # Security report: <mode> (<slug>)
+
+  Verdict: PASS | BLOCK | INCOMPLETE | N/A
+  Gate: pass | block | incomplete | n/a
+  Commit: <full head commit sha or working tree>
+  Base: <full base commit sha or n/a>
+  ```
+  Then findings, hardening notes, facts for owners, rejected/not-security, and gaps.
+- `run.md` — every mode: mode, scope, full commit/base SHAs, verifier independence, budget, limitations, gaps, and the gate mapping.
+- `findings.json` — diff, audit, and verify-findings modes (an empty array when clean); see [finding contract](references/finding-contract.md).
+- `threat-model.md` — threat-model mode (draft/update proposal, `Status: draft`; owner promotes).
+- `architecture.md` and `coverage.md` — audit mode.
+- `baseline.json` snapshot in the run folder plus the durable baseline at `docs/SECURITY_BASELINE.json` — diff, audit, and verify-findings modes. Keep stable fingerprints there.
+
+## Verdict and gate mapping
+
+- **BLOCK / block:** any confirmed, unresolved ("open") finding with severity `critical` or `high`.
+- **INCOMPLETE / incomplete:** no blocking finding, but any in-scope `needs_validation` item, missing/malformed reviewer output, or coverage gap in required scope. Fail closed in gates.
+- **PASS / pass:** required coverage is complete and no confirmed critical/high finding is open; confirmed medium/low findings are listed as residual risk/notes.
+- **N/A / n/a:** security review does not apply (only when the change has no security relevance).
+- Rejected findings never block. `needs_validation` is never clean. `confirmed` critical/high findings stay open until `verify-findings` confirms remediation.
+
+`pure-ship` blocks on `BLOCK`, `INCOMPLETE`, missing report, or a report whose `Commit` differs from the release commit.
 
 See [finding contract](references/finding-contract.md) for schemas and fingerprints.

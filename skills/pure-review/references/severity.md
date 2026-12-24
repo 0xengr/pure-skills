@@ -42,6 +42,8 @@ Do not pad rounds with Optional/Nit churn.
 # Review: <slug> (<base>..<head>)
 
 Verdict: APPROVE | APPROVE WITH NOTES | BLOCK
+Commit: <full head commit sha>
+Base: <full base commit sha>
 Reviewer: <fresh-context helper | same-context read-only pass>
 Spec: docs/specs/<slug>.md
 
@@ -66,3 +68,5 @@ Spec: docs/specs/<slug>.md
 ## Gaps
 - Files not reviewed / checks not run / missing context
 ```
+
+`Commit` is the full head SHA and `Base` is the full base SHA; never record only branch names or short placeholders. `pure-ship` rejects a report whose `Commit` is missing or differs from the release commit.

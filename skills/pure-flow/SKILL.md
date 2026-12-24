@@ -21,8 +21,10 @@ Read only what is needed to classify the task:
 1. Workspace instructions: `AGENTS.md` (and any file it points to).
 2. Durable docs if present: `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`, `docs/QUALITY.md`.
 3. Repository state: tracked files, current branch, changed files, and whether this looks like an empty/new project or an existing codebase.
-4. Available spec/plan: `docs/specs/` and `docs/plans/`.
-5. Evidence from prior runs: `.pure/runs/` if the user refers to earlier work.
+4. Available spec/plan: `docs/specs/` and `docs/plans/`, including their `Status:` field.
+5. Evidence from prior runs: `.pure/runs/<spec-slug>/` (read `state.md` if present) when the user refers to earlier work.
+
+Run folder convention: `.pure/runs/<spec-slug>/`, where `<spec-slug>` is the `docs/specs/<slug>.md` basename; if there is no spec, use a short kebab-case task slug. Every lifecycle skill reuses that one folder. `state.md` records `Spec`, `Plan`, `Commit`, `Gate`, `Status`, `Pending decision`, and `Next skill` so a fresh session can resume. Create or update `state.md` when routing.
 
 Do not start implementation during routing.
 
@@ -38,8 +40,10 @@ Do not start implementation during routing.
 | Release/deployment readiness | `pure-ship` |
 | Recurring maintenance or cleanup | `pure-maintain` |
 | Create or improve a skill | `pure-forge` |
-| Already have an approved spec, no plan | `pure-plan` |
-| Already have an approved plan/slice | `pure-build` |
+| Spec has `Status: approved` on disk, no plan | `pure-plan` |
+| Spec/plan is missing or `Status` is draft/missing | `pure-grill` (spec) or `pure-plan` (plan) — do not implement |
+| Plan has `Status: approved` on disk with a todo/in-progress slice | `pure-build` |
+| Plan is draft/unapproved | `pure-plan` (stop for explicit approval) |
 | Tiny, low-risk edit | Small-task shortcut below |
 
 Detailed path diagrams and stop points are in [routing rules](references/routing.md).
@@ -59,7 +63,7 @@ Then do the change, run `pure-verify`, and do a focused review pass. Record one 
 
 Every non-trivial path respects these gates:
 
-1. **Intent gate:** approved spec and acceptance criteria before implementation.
+1. **Intent gate:** spec and plan show `Status: approved` on disk (not just in chat), with acceptance criteria, before implementation.
 2. **Evidence gate:** failing test observed before code; fresh verification before completion claims.
 3. **Review gate:** independent or artifact-isolated review; security review for trust boundaries or user data.
 4. **Ship gate:** CI parity, rollback, observability, docs, and explicit human go/no-go.
@@ -96,11 +100,13 @@ Ask the user before destructive, irreversible, externally visible, or costly act
 
 ## Handoff
 
-End routing with a short statement:
+Update `.pure/runs/<spec-slug>/state.md` with the current gate, waiting decision (if any), next skill, and spec/plan links, then end routing with a short statement:
 
 ```text
 Route: <path>
 Current gate: <gate>
+Status: active | waiting-human | blocked | complete
+Pending decision: <question or none>
 Next skill: <skill-id>
 Why: <one sentence>
 ```
