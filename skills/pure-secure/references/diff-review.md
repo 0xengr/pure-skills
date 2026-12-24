@@ -10,7 +10,7 @@ Fast, evidence-first review of one change. Read-only; no code execution required
    - base threat model and relevant invariants,
    - changed files/hunks with surrounding context within a token budget (e.g., 160 KB default; ask before exceeding),
    - selected attack classes relevant to the diff (auth, input, data, dependencies, config, crypto, LLM, etc.),
-   - known findings from the base-commit `docs/SECURITY_BASELINE.json` to suppress duplicates. Verify ids are valid; never use a baseline added/modified in the PR diff for suppression. A missing or malformed base baseline fails closed (`INCOMPLETE`) with no suppressions until an initial baseline is recorded.
+   - known findings from the base-commit `docs/SECURITY_BASELINE.json` to suppress duplicates. Verify ids are valid; never use a baseline added/modified in the PR diff for suppression. If the base baseline is absent, treat it as an empty baseline (no suppressions; review all findings); an unreadable or malformed baseline fails closed (`INCOMPLETE`).
 3. **Review read-only:** one fresh-context reviewer if available, otherwise a read-only pass focused on changed lines plus reachable callers/callees. No shell/write/network in review mode.
 4. **Require evidence per finding:** file:line, attacker path, missing control, concrete impact, fix direction. Reject checklist deviations without a reachable boundary violation.
 5. **Optional second check:** for blocking findings with high confidence, use an independent verifier who tries to refute them. Malformed checker output fails closed (do not discard a block silently).
