@@ -17,7 +17,7 @@ Read docs/agent-setup.md and set up Pure Skills for this project.
 If you are reading this on GitHub, give the full URL instead:
 
 ```text
-Read https://github.com/<owner>/pure-skills/blob/main/docs/agent-setup.md and set up Pure Skills for this project.
+Read https://github.com/0xengr/pure-skills/blob/main/docs/agent-setup.md and set up Pure Skills for this project.
 ```
 
 The agent will detect its harness, install the skills for this project, verify all 11 are present, and ask before making global or repository-instruction changes. See [`docs/agent-setup.md`](docs/agent-setup.md) for the full guide agents follow.
@@ -28,28 +28,28 @@ Requires Node.js ≥ 22.20 for the `skills` CLI:
 
 ```bash
 # Preview available skills
-npx skills add <owner>/pure-skills --list
+npx skills add 0xengr/pure-skills --list
 
 # Install for your current project (interactive agent choice)
-npx skills add <owner>/pure-skills
+npx skills add 0xengr/pure-skills
 
 # Equivalent package runners
-pnpm dlx skills add <owner>/pure-skills
-bunx skills add <owner>/pure-skills
-yarn dlx skills add <owner>/pure-skills
+pnpm dlx skills add 0xengr/pure-skills
+bunx skills add 0xengr/pure-skills
+yarn dlx skills add 0xengr/pure-skills
 
 # Install selected skills
-npx skills add <owner>/pure-skills --skill pure-verify --skill pure-review
+npx skills add 0xengr/pure-skills --skill pure-verify --skill pure-review
 
 # Target agents explicitly (global install)
-npx skills add <owner>/pure-skills -g -a opencode -a claude-code -a codex
+npx skills add 0xengr/pure-skills -g -a opencode -a claude-code -a codex
 
 # Pin a release and commit skills-lock.json for reproducibility
-npx skills add <owner>/pure-skills@v0.1.0
+npx skills add 0xengr/pure-skills@v0.1.0
 npx skills install --frozen-lockfile
 ```
 
-Replace `<owner>` with the GitHub account or organization hosting the repository.
+These commands install directly from `0xengr/pure-skills` on GitHub.
 
 ## The model: one spine, three doors, four gates
 

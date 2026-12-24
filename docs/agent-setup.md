@@ -10,7 +10,7 @@ If you fetched this from GitHub, use the raw or repository URL as the source. As
 
 ## 1. Determine the source
 
-- You are reading this file online at `https://github.com/<owner>/pure-skills/...` → source is `<owner>/pure-skills`.
+- You are reading this file online at `https://github.com/<owner>/pure-skills/...` → source is `<owner>/pure-skills` (for this published repository: `0xengr/pure-skills`).
 - The user cloned this repository locally → source is the absolute path to that clone.
 - Source can be any valid `skills` CLI source (GitHub shorthand, URL, or local path).
 

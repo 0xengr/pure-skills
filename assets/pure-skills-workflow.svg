@@ -178,6 +178,6 @@
   <!-- Footer -->
   <line x1="80" y1="872" x2="1520" y2="872" stroke="#1e293b" stroke-width="1"/>
   <text x="80" y="912" class="sans" font-size="15" fill="#94a3b8">Portable by default · optional harness adapters · no harness lock-in · MIT licensed</text>
-  <text x="1520" y="912" text-anchor="end" class="mono" font-size="16" fill="#cbd5e1">npx skills add &lt;owner&gt;/pure-skills</text>
+  <text x="1520" y="912" text-anchor="end" class="mono" font-size="16" fill="#cbd5e1">npx skills add 0xengr/pure-skills</text>
   <text x="80" y="944" class="sans" font-size="13" fill="#64748b">11 skills · Agent Skills specification · fresh evidence gates · independent review where capabilities allow</text>
 </svg>
