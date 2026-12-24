@@ -1,0 +1,28 @@
+# Diff review mode
+
+Fast, evidence-first review of one change. Read-only; no code execution required.
+
+## Steps
+
+1. **Fix the target:** base SHA (merge base) and head SHA; diff is non-empty. Read the threat model from the **base** commit and any baseline findings.
+2. **Build a packet** (manually or with a small script):
+   - reviewer rules and output schema,
+   - base threat model and relevant invariants,
+   - changed files/hunks with surrounding context within a token budget (e.g., 160 KB default; ask before exceeding),
+   - selected attack classes relevant to the diff (auth, input, data, dependencies, config, crypto, LLM, etc.),
+   - known findings from `baseline.json` to suppress duplicates (verify ids are valid; malformed baseline fails closed).
+3. **Review read-only:** one fresh-context reviewer if available, otherwise a read-only pass focused on changed lines plus reachable callers/callees. No shell/write/network in review mode.
+4. **Require evidence per finding:** file:line, attacker path, missing control, concrete impact, fix direction. Reject checklist deviations without a reachable boundary violation.
+5. **Optional second check:** for blocking findings with high confidence, use an independent verifier who tries to refute them. Malformed checker output fails closed (do not discard a block silently).
+6. **Output**: finding list with `introduced | reopened | exposed` change status, severity (for validated findings), confidence, and `known` suppression flag. Exit semantics when used in automation: pass = 0, blocking findings = 1, malformed/missing output = fail closed (nonzero), scope/overshoot (diff truncated) = nonzero until reviewed.
+
+## Finding fields
+
+Use the [finding contract](finding-contract.md). Diff findings may be source-claims without execution; assign severity only when the trace proves impact, otherwise mark `needs_validation` and explain the blocker.
+
+## Rules
+
+- Focus on what the diff changes or newly exposes; do not dump unrelated pre-existing issues into blocking findings.
+- Prefer a small number of actionable findings over volume.
+- Do not disclose secrets found in the diff; reference the location and say sensitive material must be rotated/removed.
+- If the diff budget truncates changed lines, report incomplete coverage instead of claiming clean.
