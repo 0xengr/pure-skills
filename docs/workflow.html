@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Pure Skills — Interactive Workflow Explorer</title>
+  <style>
+    :root {
+      --paper: #fbf7ef;
+      --paper-2: #f4ecdf;
+      --card: #fffcf7;
+      --ink: #211e1a;
+      --body: #4f4942;
+      --muted: #7a7064;
+      --line: #e1d3bf;
+      --line-soft: #e8dcc9;
+      --terra: #b4532f;
+      --terra-dark: #8e4026;
+      --terra-tint: #fbf0e8;
+      --terra-line: #e4bfa9;
+      --slate: #3f6487;
+      --slate-tint: #eef3f8;
+      --slate-line: #c3d4e2;
+      --plum: #6a5689;
+      --plum-tint: #efeaf5;
+      --plum-line: #cdbfe0;
+      --olive: #4f6b40;
+      --olive-tint: #edf4e8;
+      --olive-line: #bfd0b3;
+      --rose: #98444b;
+      --rose-tint: #f8ecee;
+      --rose-line: #e2bfc4;
+      --teal: #3e7a6b;
+      --teal-tint: #edf5f1;
+      --teal-line: #b8d2c7;
+      --gray: #6e655b;
+      --shadow: 0 14px 36px rgba(82, 62, 38, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% -4%, rgba(234, 217, 196, 0.75), transparent 34rem),
+        radial-gradient(circle at -5% 105%, rgba(231, 214, 192, 0.65), transparent 30rem),
+        linear-gradient(180deg, #fbf7ef 0%, #f7f1e6 55%, #f0e6d6 100%);
+      font-family: "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image: radial-gradient(#dccdb8 1.05px, transparent 1.05px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+    }
+
+    .wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .hero { padding: 52px 0 22px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--terra);
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--terra);
+    }
+
+    h1, h2, h3 { margin: 0; }
+
+    h1 {
+      max-width: 920px;
+      font-family: Georgia, "Noto Serif", "Liberation Serif", serif;
+      font-size: clamp(2.35rem, 4.8vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .lede {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--body);
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 252, 247, 0.78);
+      box-shadow: 0 4px 14px rgba(90, 68, 42, 0.05);
+    }
+
+    .segmented button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--body);
+      padding: 9px 16px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+    }
+
+    .segmented button:hover { background: var(--paper-2); }
+    .segmented button:focus-visible,
+    .play-btn:focus-visible,
+    .node:focus-visible,
+    .detail a:focus-visible {
+      outline: 3px solid rgba(193, 95, 60, 0.35);
+      outline-offset: 2px;
+    }
+
+    .segmented button.active {
+      background: var(--terra);
+      color: #fffdf8;
+      box-shadow: 0 2px 8px rgba(180, 83, 47, 0.26);
+    }
+
+    .play-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .play-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 252, 247, 0.88);
+      color: var(--body);
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .play-btn:hover {
+      border-color: #c9b79f;
+      background: #fffcf7;
+      transform: translateY(-1px);
+    }
+
+    .play-btn.primary {
+      border-color: var(--terra);
+      background: var(--terra);
+      color: #fffdf8;
+    }
+
+    .play-btn.primary:hover { background: #a94b2a; }
+
+    .play-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+    /* Main layout */
+    main { padding: 10px 0 52px; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .legend .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 247, 0.66);
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--body);
+      text-transform: uppercase;
+    }
+
+    .legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 252, 247, 0.86);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(3px);
+    }
+
+    .map { padding: 20px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 18px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-family: Georgia, "Noto Serif", serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head .hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .path-label {
+      margin: 0 0 14px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px dashed #d9c8b1;
+      background: rgba(251, 245, 234, 0.72);
+      color: var(--body);
+      font-family: "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      overflow-wrap: anywhere;
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .flow + .section-head { margin-top: 22px; }
+
+    .node {
+      position: relative;
+      flex: 1 1 142px;
+      min-width: 132px;
+      min-height: 142px;
+      appearance: none;
+      border: 1.5px solid var(--node-line, var(--line));
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 13px 13px 12px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(214, 198, 175, 0.42);
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .node:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(214, 198, 175, 0.4);
+    }
+
+    .node.active {
+      transform: translateY(-3px);
+      border-color: var(--node-accent, var(--terra));
+      background: #fffdf9;
+      box-shadow: 0 0 0 2px var(--node-accent, var(--terra)), 0 10px 20px rgba(92, 68, 42, 0.12);
+    }
+
+    .node.skipped {
+      opacity: 0.48;
+      background: #f8f3ea;
+      box-shadow: none;
+    }
+
+    .node.skipped.active {
+      opacity: 1;
+    }
+
+    .node .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--node-accent, var(--terra));
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .node .step {
+      display: inline-grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: var(--node-tint, var(--terra-tint));
+      font-family: "Liberation Mono", ui-monospace, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0;
+    }
+
+    .node .name {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--node-accent, var(--terra));
+      font-family: "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .node .blurb {
+      display: block;
+      color: var(--body);
+      font-size: 0.79rem;
+      line-height: 1.38;
+    }
+
+    .node .gate-dot {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--node-tint, var(--terra-tint));
+      color: var(--node-accent, var(--terra));
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .node .skip-tag {
+      display: none;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-style: italic;
+    }
+
+    .node.skipped .gate-dot { display: none; }
+    .node.skipped .skip-tag { display: block; }
+
+    .c-terra { --node-accent: var(--terra); --node-tint: var(--terra-tint); --node-line: var(--terra-line); }
+    .c-slate { --node-accent: var(--slate); --node-tint: var(--slate-tint); --node-line: var(--slate-line); }
+    .c-plum { --node-accent: var(--plum); --node-tint: var(--plum-tint); --node-line: var(--plum-line); }
+    .c-olive { --node-accent: var(--olive); --node-tint: var(--olive-tint); --node-line: var(--olive-line); }
+    .c-rose { --node-accent: var(--rose); --node-tint: var(--rose-tint); --node-line: var(--rose-line); }
+    .c-teal { --node-accent: var(--teal); --node-tint: var(--teal-tint); --node-line: var(--teal-line); }
+    .c-gray { --node-accent: var(--gray); --node-tint: #f4f0e9; --node-line: #d8cbbc; }
+
+    /* Detail panel */
+    .detail {
+      position: sticky;
+      top: 16px;
+      padding: 22px;
+      overflow: hidden;
+    }
+
+    .detail::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--terra), #d9a26f 55%, var(--olive));
+    }
+
+    .detail .kicker {
+      margin: 0 0 8px;
+      color: var(--terra);
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .detail h2 {
+      color: var(--ink);
+      font-family: "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      letter-spacing: -0.03em;
+    }
+
+    .detail .role {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .detail .summary {
+      margin: 16px 0 0;
+      color: var(--body);
+      font-size: 0.95rem;
+    }
+
+    .detail .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(251, 245, 234, 0.72);
+      color: var(--body);
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .pill.gate { border-color: var(--terra-line); background: var(--terra-tint); color: var(--terra-dark); }
+
+    .detail h3 {
+      margin: 20px 0 8px;
+      color: var(--ink);
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .detail ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .detail li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--body);
+      font-size: 0.9rem;
+    }
+
+    .detail li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terra);
+    }
+
+    .artifact-box {
+      margin-top: 8px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fbf5ea;
+      color: #3f3932;
+      font-family: "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+
+    .next-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .next-link {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fffdf8;
+      color: var(--terra-dark);
+      padding: 6px 12px;
+      font: inherit;
+      font-family: "Liberation Mono", ui-monospace, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .next-link:hover { background: var(--terra-tint); border-color: var(--terra-line); }
+
+    /* Artifacts strip */
+    .artifacts {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(251, 245, 234, 0.84);
+      box-shadow: 0 8px 22px rgba(82, 62, 38, 0.05);
+    }
+
+    .artifacts h2 {
+      color: var(--terra);
+      font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .artifacts p {
+      margin: 10px 0 0;
+      color: var(--body);
+      font-family: "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem;
+      overflow-wrap: anywhere;
+    }
+
+    footer.page-foot {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid #dfd1bc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer.page-foot code {
+      color: var(--body);
+      font-family: "Liberation Mono", ui-monospace, monospace;
+      font-size: 0.82rem;
+    }
+
+    .kbd-hint {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: #fffdf8;
+      color: var(--body);
+      font-family: "Liberation Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .detail { position: static; }
+      .play-group { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Pure Skills · Interactive Workflow</p>
+      <h1>One spine. Three doors. Four gates.</h1>
+      <p class="lede">
+        Click any stage, switch the entry door, or play the flow step by step. Every stage shows its gate, artifact, and the questions it settles before handoff.
+      </p>
+
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Choose entry door">
+          <button type="button" data-mode="new" class="active" aria-pressed="true">New build</button>
+          <button type="button" data-mode="change" aria-pressed="false">Change existing</button>
+          <button type="button" data-mode="repair" aria-pressed="false">Repair</button>
+        </div>
+
+        <div class="play-group" role="group" aria-label="Walkthrough controls">
+          <button type="button" class="play-btn" id="prevBtn" aria-label="Previous stage">← Prev</button>
+          <button type="button" class="play-btn primary" id="playBtn" aria-label="Play walkthrough">▶ Play walkthrough</button>
+          <button type="button" class="play-btn" id="nextBtn" aria-label="Next stage">Next →</button>
+        </div>
+      </div>
+      <p class="kbd-hint">Tip: use <kbd>←</kbd> / <kbd>→</kbd> to move and <kbd>Space</kbd> to play or pause.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="legend" aria-label="Legend">
+      <span class="chip"><span class="dot" style="background:var(--terra)"></span>Enter</span>
+      <span class="chip"><span class="dot" style="background:var(--slate)"></span>Build &amp; verify</span>
+      <span class="chip"><span class="dot" style="background:var(--plum)"></span>Review &amp; secure</span>
+      <span class="chip"><span class="dot" style="background:var(--olive)"></span>Ship</span>
+      <span class="chip"><span class="dot" style="background:var(--rose)"></span>Repair</span>
+      <span class="chip"><span class="dot" style="background:var(--teal)"></span>Maintain</span>
+      <span class="chip"><span class="dot" style="background:var(--gray)"></span>Meta</span>
+    </div>
+
+    <div class="workspace">
+      <section class="panel map" aria-label="Workflow map">
+        <div class="section-head">
+          <h2>Workflow map</h2>
+          <span class="hint">Click a stage to inspect it</span>
+        </div>
+        <p class="path-label" id="pathLabel"></p>
+        <div class="flow" id="mainFlow"></div>
+
+        <div class="section-head">
+          <h2>Supporting &amp; meta skills</h2>
+          <span class="hint">Repair starts here; maintain follows ship; forge improves the suite</span>
+        </div>
+        <div class="flow" id="supportFlow"></div>
+      </section>
+
+      <aside class="panel detail" id="detail" aria-live="polite"></aside>
+    </div>
+
+    <section class="artifacts" aria-label="Artifact spine">
+      <h2>One spine · plain-file artifacts</h2>
+      <p>docs/PRODUCT.md · docs/DESIGN.md · docs/SECURITY.md · docs/QUALITY.md · docs/specs/* · docs/plans/*</p>
+      <p>.pure/runs/&lt;id&gt;/ — evidence ledger · review report · security findings · baseline fingerprints</p>
+    </section>
+
+    <footer class="page-foot">
+      <span>Portable by default · optional adapters · MIT licensed</span>
+      <span><code>npx skills add 0xengr/pure-skills</code></span>
+    </footer>
+  </main>
+
+  <script>
+    const SKILLS = {
+      flow: {
+        title: "pure-flow",
+        role: "Router · Enter",
+        color: "c-terra",
+        blurb: "Classifies the task and loads the next skill.",
+        gate: "No code yet",
+        summary: "Reads workspace instructions, docs, and repository state. Routes new builds and changes to pure-grill, bugs to pure-debug, and review/security/release/maintenance tasks to their owning skill.",
+        asks: [
+          "Is this a new build, a change, or a repair?",
+          "Is it non-trivial, or does the small-task shortcut apply?",
+          "What artifacts and gates already exist?"
+        ],
+        artifact: "No production code — routing decision only",
+        next: { new: "grill", change: "grill", repair: "debug" }
+      },
+      grill: {
+        title: "pure-grill",
+        role: "Enter · Decisions + spec",
+        color: "c-terra",
+        blurb: "Grills one decision at a time, then writes the spec.",
+        gate: "Gate 1 · Intent",
+        summary: "Finds facts from the repository itself and asks only human decisions, one at a time, each with a recommended default. Writes project principles and an approved spec, then stops.",
+        asks: [
+          "Who is affected, and what outcome matters?",
+          "What are the acceptance criteria and non-goals?",
+          "What constraints, security invariants, and verification plan apply?"
+        ],
+        artifact: "docs/PRODUCT.md · DESIGN.md · SECURITY.md · QUALITY.md · docs/specs/<slug>.md",
+        next: { new: "plan", change: "plan" }
+      },
+      plan: {
+        title: "pure-plan",
+        role: "Enter · Vertical slices",
+        color: "c-terra",
+        blurb: "Turns the approved spec into testable slices.",
+        gate: "Gate 1 · Intent (plan approval)",
+        summary: "Breaks the spec into vertical, independently testable slices with explicit dependencies and verification commands. In an empty repo, slice 1 is the walking skeleton. No production code yet.",
+        asks: [
+          "What is the smallest walking-skeleton slice?",
+          "Which slices depend on which?",
+          "What command proves each acceptance criterion?"
+        ],
+        artifact: "docs/plans/<slug>.md",
+        next: { new: "build", change: "build" }
+      },
+      build: {
+        title: "pure-build",
+        role: "Build · Test-first slices",
+        color: "c-slate",
+        blurb: "Failing test first, minimal code, full suite.",
+        gate: "Gate 2 · Evidence",
+        summary: "Implements one approved slice at a time. In an empty repo the first slice creates the runnable skeleton, test harness, and CI. Every behavior starts with a failing test observed for the expected reason.",
+        asks: [
+          "What test fails before the code exists?",
+          "Did the full suite, typecheck, lint, and build pass?",
+          "Is there any reason to stop or escalate?"
+        ],
+        artifact: "Tests + code + commits + .pure/runs/<id>/evidence.md",
+        next: { new: "verify", change: "verify" }
+      },
+      verify: {
+        title: "pure-verify",
+        role: "Build & verify · Proof",
+        color: "c-slate",
+        blurb: "Fresh command evidence before any claim.",
+        gate: "Gate 2 · Evidence",
+        summary: "Runs the proving commands fresh in this session, reads output and exit codes, records the evidence ledger, and labels anything unperformed. No “should pass”. Missing proof means not verified.",
+        asks: [
+          "What exact claim is being made?",
+          "Which commands and acceptance checks prove it?",
+          "What is unverified or only manual?"
+        ],
+        artifact: ".pure/runs/<id>/evidence.md",
+        next: { new: "review", change: "review", repair: "review" }
+      },
+      review: {
+        title: "pure-review",
+        role: "Review & secure · Change review",
+        color: "c-plum",
+        blurb: "Four-axis review with severity gates.",
+        gate: "Gate 3 · Review & secure",
+        summary: "Reviews a fixed base..head range across spec compliance, standards and simplicity, tests and verification, and a quick security pass. Critical and Required findings block merge; the fix loop is capped and escalates.",
+        asks: [
+          "What is the exact reviewed range?",
+          "Are there Critical or Required findings?",
+          "Do tests meaningfully cover the changed behavior?"
+        ],
+        artifact: ".pure/runs/<id>/review.md",
+        next: { new: "secure", change: "secure", repair: "secure" }
+      },
+      secure: {
+        title: "pure-secure",
+        role: "Review & secure · Evidence-first security",
+        color: "c-plum",
+        blurb: "Threat model, diff review, or full audit.",
+        gate: "Gate 3 · Review & secure",
+        summary: "Threat-models, reviews diffs, audits code, or verifies findings. Requires source evidence, distinguishes confirmed from needs_validation, separates finder from verifier where possible, and redacts secrets.",
+        asks: [
+          "What are the principals, assets, and trust boundaries?",
+          "Is there a reachable path and proof of impact?",
+          "Is the finding confirmed, needs_validation, or rejected?"
+        ],
+        artifact: ".pure/runs/<id>/security/ · findings.json · report.md · baseline.json",
+        next: { new: "ship", change: "ship", repair: "ship" }
+      },
+      ship: {
+        title: "pure-ship",
+        role: "Ship · Production readiness",
+        color: "c-olive",
+        blurb: "Rollout, rollback, observability, explicit go/no-go.",
+        gate: "Gate 4 · Ship",
+        summary: "Checks CI parity, configuration, migrations, rollout and rollback plans, observability, and docs against the exact release commit. The human release owner makes an explicit GO / GO WITH CONDITIONS / NO-GO decision.",
+        asks: [
+          "Is rollback concrete and actionable?",
+          "What signals and thresholds are monitored?",
+          "Who explicitly approves the release?"
+        ],
+        artifact: ".pure/runs/<id>/ship.md",
+        next: {}
+      },
+      debug: {
+        title: "pure-debug",
+        role: "Repair door · Root-cause loop",
+        color: "c-rose",
+        blurb: "Reproduce, minimize, prove cause, regression test.",
+        gate: "Repair",
+        summary: "Starts with a red-capable reproduction command, minimizes it, forms 3–5 falsifiable hypotheses, and fixes the root cause only after a failing regression test is observed. Three failed attempts trigger escalation.",
+        asks: [
+          "Is there a command that fails on the exact symptom?",
+          "What evidence identifies the root cause?",
+          "Did the regression test fail before and pass after?"
+        ],
+        artifact: ".pure/runs/<id>/debug.md + regression test",
+        next: { repair: "verify" }
+      },
+      maintain: {
+        title: "pure-maintain",
+        role: "Ongoing · Bounded upkeep",
+        color: "c-teal",
+        blurb: "One bounded playbook with before/after evidence.",
+        gate: "After ship",
+        summary: "Runs measurable maintenance playbooks: flaky tests, dependency updates, security re-audits, dead code, docs drift, and CI/performance tuning. Scope, baseline, and deferrals are explicit; scheduled changes require approval.",
+        asks: [
+          "What baseline metric and pass threshold apply?",
+          "What is in scope and out of scope?",
+          "What is deferred or still unverified?"
+        ],
+        artifact: ".pure/runs/<id>/maintenance.md",
+        next: {}
+      },
+      forge: {
+        title: "pure-forge",
+        role: "Meta · Skill authoring",
+        color: "c-gray",
+        blurb: "Write and pressure-test skills with baseline failures.",
+        gate: "Meta",
+        summary: "Applies TDD to process documentation: observe the failure without the skill, write the smallest guidance, validate portable frontmatter and self-contained references, then pressure-test and close loopholes.",
+        asks: [
+          "What baseline failure was observed?",
+          "Does the skill follow Agent Skills portability rules?",
+          "Are attribution and validation complete?"
+        ],
+        artifact: "SKILL.md + references/ + pressure-test notes",
+        next: {}
+      }
+    };
+
+    const MODES = {
+      new: {
+        label: "New build · empty directory",
+        path: ["flow", "grill", "plan", "build", "verify", "review", "secure", "ship"]
+      },
+      change: {
+        label: "Change · existing repository",
+        path: ["flow", "grill", "plan", "build", "verify", "review", "secure", "ship"]
+      },
+      repair: {
+        label: "Repair · bug or failing test",
+        path: ["flow", "debug", "verify", "review", "secure", "ship"]
+      }
+    };
+
+    const MAIN = ["flow", "grill", "plan", "build", "verify", "review", "secure", "ship"];
+    const SUPPORT = ["debug", "maintain", "forge"];
+    const STEP_LABELS = { flow: "Route", grill: "01", plan: "02", build: "03", verify: "04", review: "05", secure: "06", ship: "07", debug: "R", maintain: "∞", forge: "M" };
+
+    const state = { mode: "new", selected: "flow", playing: false, timer: null, playIndex: 0 };
+
+    const mainFlow = document.getElementById("mainFlow");
+    const supportFlow = document.getElementById("supportFlow");
+    const detail = document.getElementById("detail");
+    const pathLabel = document.getElementById("pathLabel");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const modeButtons = [...document.querySelectorAll("[data-mode]")];
+
+    function nodeButton(id) {
+      const s = SKILLS[id];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `node ${s.color}`;
+      btn.dataset.id = id;
+      btn.innerHTML = `
+        <span class="node-top"><span class="step">${STEP_LABELS[id] || "·"}</span><span>${s.role.split(" · ")[0]}</span></span>
+        <span class="name">${s.title}</span>
+        <span class="blurb">${s.blurb}</span>
+        <span class="gate-dot">${s.gate}</span>
+        <span class="skip-tag">Skipped on this path</span>
+      `;
+      btn.addEventListener("click", () => {
+        stopPlay();
+        selectStage(id, false);
+      });
+      return btn;
+    }
+
+    function buildNodes() {
+      for (const id of MAIN) mainFlow.appendChild(nodeButton(id));
+      for (const id of SUPPORT) supportFlow.appendChild(nodeButton(id));
+    }
+
+    function activePath() { return MODES[state.mode].path; }
+
+    function updatePathVisuals() {
+      const path = activePath();
+      pathLabel.textContent = `${MODES[state.mode].label}  ·  ${path.map(id => SKILLS[id].title).join(" → ")}`;
+      document.querySelectorAll(".node").forEach(node => {
+        const id = node.dataset.id;
+        const onPath = path.includes(id);
+        node.classList.toggle("skipped", !onPath);
+        node.classList.toggle("active", id === state.selected);
+        node.setAttribute("aria-pressed", id === state.selected ? "true" : "false");
+      });
+    }
+
+    function renderDetail() {
+      const s = SKILLS[state.selected];
+      const path = activePath();
+      const inPath = path.includes(state.selected);
+      const idx = path.indexOf(state.selected);
+      const nextId = inPath && idx >= 0 ? path[idx + 1] : null;
+      const next = nextId && SKILLS[nextId] ? nextId : null;
+
+      const nextMarkup = next
+        ? `<div class="next-row"><span>Next on this path →</span><button type="button" class="next-link" data-next="${next}">${SKILLS[next].title}</button></div>`
+        : `<div class="next-row"><span>${inPath ? "End of this path." : "Not part of the current path — use another door or inspect it directly."}</span></div>`;
+
+      detail.innerHTML = `
+        <p class="kicker">${inPath ? `Step ${idx + 1} of ${path.length}` : s.role}</p>
+        <h2>${s.title}</h2>
+        <p class="role">${s.role}</p>
+        <p class="summary">${s.summary}</p>
+        <div class="pill-row">
+          <span class="pill gate">${s.gate}</span>
+          <span class="pill">${inPath ? "On current path" : "Supporting skill"}</span>
+        </div>
+        <h3>What it settles</h3>
+        <ul>${s.asks.map(x => `<li>${x}</li>`).join("")}</ul>
+        <h3>Artifact / handoff</h3>
+        <div class="artifact-box">${s.artifact}</div>
+        ${nextMarkup}
+      `;
+
+      const jump = detail.querySelector("[data-next]");
+      if (jump) jump.addEventListener("click", () => {
+        stopPlay();
+        selectStage(jump.dataset.next, false);
+      });
+    }
+
+    function selectStage(id, fromPlay = false) {
+      if (!SKILLS[id]) return;
+      state.selected = id;
+      const path = activePath();
+      if (!fromPlay && path.includes(id)) state.playIndex = path.indexOf(id);
+      updatePathVisuals();
+      renderDetail();
+    }
+
+    function setMode(mode) {
+      if (!MODES[mode]) return;
+      stopPlay();
+      state.mode = mode;
+      modeButtons.forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      const path = activePath();
+      if (!path.includes(state.selected)) state.selected = path[0];
+      state.playIndex = Math.max(0, path.indexOf(state.selected));
+      updatePathVisuals();
+      renderDetail();
+    }
+
+    function stopPlay() {
+      if (state.timer) clearInterval(state.timer);
+      state.timer = null;
+      state.playing = false;
+      playBtn.textContent = "▶ Play walkthrough";
+      playBtn.setAttribute("aria-label", "Play walkthrough");
+    }
+
+    function step(delta) {
+      const path = activePath();
+      const idx = path.indexOf(state.selected);
+      const next = Math.max(0, Math.min(path.length - 1, (idx < 0 ? 0 : idx) + delta));
+      state.playIndex = next;
+      selectStage(path[next], false);
+    }
+
+    function play() {
+      if (state.playing) { stopPlay(); return; }
+      const path = activePath();
+      state.playing = true;
+      playBtn.textContent = "❚❚ Pause";
+      state.playIndex = 0;
+      selectStage(path[0], true);
+      state.timer = setInterval(() => {
+        const p = activePath();
+        if (state.playIndex >= p.length - 1) { stopPlay(); return; }
+        state.playIndex += 1;
+        selectStage(p[state.playIndex], true);
+      }, 1200);
+    }
+
+    modeButtons.forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+    playBtn.addEventListener("click", play);
+    prevBtn.addEventListener("click", () => { stopPlay(); step(-1); });
+    nextBtn.addEventListener("click", () => { stopPlay(); step(1); });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.target && ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)) return;
+      if (event.key === "ArrowLeft") { event.preventDefault(); stopPlay(); step(-1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); stopPlay(); step(1); }
+      if (event.code === "Space") { event.preventDefault(); play(); }
+    });
+
+    buildNodes();
+    setMode("new");
+  </script>
+</body>
+</html>

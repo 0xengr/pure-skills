@@ -59,6 +59,7 @@ magick -background '#FBF7EF' -density 144 assets/pure-skills-workflow.svg assets
 - Attribution: `LICENSE` and `NOTICE.md` must remain intact. If adapting text or scripts from another project, add its notice to `NOTICE.md` and keep MIT notices.
 - If you rename a skill, update every reference: `skills.sh.json`, `scripts/validate-skills.mjs`, `README.md`, `docs/`, `tests/scenarios.md`, `skills/pure-flow/` routing, `adapters/commands/`, and other skills that name it.
 - Keep the workflow diagrams in sync when workflow stages change: edit `assets/pure-skills-workflow.svg` and `assets/pure-skills-pipeline.svg`, regenerate their PNGs, and reference the PNGs in `README.md`.
+- Keep `docs/workflow.html` in sync with skill names, gates, and paths; it is the interactive workflow explorer. Test it in a browser or headless browser after changes.
 - Keep `docs/agent-setup.md` accurate: it is the guide other agents follow to install this suite, so commands and agent IDs must match the current `skills` CLI.
 
 ## Editing workflow

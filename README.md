@@ -113,6 +113,47 @@ You can start in any of three ways:
 
 Harnesses that auto-select skills from descriptions will load `pure-flow` or `pure-grill` automatically. If your harness requires explicit invocation, say “Use pure-flow…” or “Use pure-grill…”. The core skills avoid harness-specific tool names and give fallbacks when a capability (fresh-context helper, browser, scheduler) is missing.
 
+## Interactive workflow explorer
+
+[**▶ Open the interactive workflow explorer**](docs/workflow.html) — click any stage, switch the entry door (**New build / Change existing / Repair**), or play the flow step by step. It is a single self-contained HTML file: open it in a browser, or serve `docs/` with GitHub Pages.
+
+Click any group below to inspect the gates, questions, and artifacts directly in this README:
+
+<details>
+<summary><strong>Enter</strong> — pure-flow → pure-grill → pure-plan · Gate 1 · Intent</summary>
+
+- **`pure-flow`** — reads workspace and repo state; routes new builds and changes to `pure-grill`, repairs to `pure-debug`. No code yet.
+- **`pure-grill`** — grills decisions one at a time with recommended defaults; writes `docs/PRODUCT.md`, `DESIGN.md`, `SECURITY.md`, `QUALITY.md`, and `docs/specs/<slug>.md`; stops for explicit approval.
+- **`pure-plan`** — turns the approved spec into vertical slices with dependencies, acceptance checks, and verification commands; slice 1 is the walking skeleton; stops for plan approval.
+
+</details>
+
+<details>
+<summary><strong>Build &amp; Verify</strong> — pure-build → pure-verify · Gate 2 · Evidence</summary>
+
+- **`pure-build`** — implements one approved slice at a time: failing test observed first, minimal code, full suite/typecheck/lint/build, atomic commits. On an empty repo, slice 1 creates the runnable skeleton and CI.
+- **`pure-verify`** — runs fresh proving commands, reads exit codes and output, writes `.pure/runs/<id>/evidence.md`, and labels anything unperformed or manual.
+- **`pure-debug`** *(repair door)* — requires a red-capable reproduction, minimization, falsifiable hypotheses, root cause, and a regression test before the fix; rejoins at `pure-verify`.
+
+</details>
+
+<details>
+<summary><strong>Review &amp; Ship</strong> — pure-review → pure-secure → pure-ship · Gates 3 &amp; 4</summary>
+
+- **`pure-review`** — fixed base..head review across spec compliance, standards/simplicity, tests/verification, and a quick security pass; Critical/Required findings block merge with a capped fix loop. Gate 3.
+- **`pure-secure`** — threat-model, diff review, audit, or verify-findings mode; evidence-first findings, independent verification where possible, `confirmed` vs `needs_validation`, baseline fingerprints, redacted secrets. Gate 3.
+- **`pure-ship`** — production readiness: CI parity, migrations, rollback, observability, docs/changelog, and an explicit human go/no-go. Gate 4.
+
+</details>
+
+<details>
+<summary><strong>Ongoing &amp; Meta</strong> — pure-maintain, pure-forge</summary>
+
+- **`pure-maintain`** — bounded upkeep playbooks (flaky tests, dependencies, security re-audit, dead code, docs drift, CI/perf) with baseline → after evidence and explicit deferrals.
+- **`pure-forge`** — author and pressure-test new skills with baseline failure tests, portable frontmatter, self-contained references, and attribution.
+
+</details>
+
 ## Worked examples
 
 ### 1. Greenfield: empty directory → production via the router
