@@ -45,6 +45,9 @@ cd tests/fixtures/buggy-calc && node --test
 # Re-render workflow diagrams when assets/*.svg change
 magick -background '#FBF7EF' -density 144 assets/pure-skills-pipeline.svg assets/pure-skills-pipeline.png
 magick -background '#FBF7EF' -density 144 assets/pure-skills-workflow.svg assets/pure-skills-workflow.png
+
+# Rebuild the animated explorer preview after capturing frames from docs/workflow.html
+magick -delay 110 -loop 0 frames/*.png -resize 1000x -colors 128 -layers Optimize assets/pure-skills-explorer.gif
 ```
 
 ## Non-negotiable repository rules
@@ -60,6 +63,7 @@ magick -background '#FBF7EF' -density 144 assets/pure-skills-workflow.svg assets
 - If you rename a skill, update every reference: `skills.sh.json`, `scripts/validate-skills.mjs`, `README.md`, `docs/`, `tests/scenarios.md`, `skills/pure-flow/` routing, `adapters/commands/`, and other skills that name it.
 - Keep the workflow diagrams in sync when workflow stages change: edit `assets/pure-skills-workflow.svg` and `assets/pure-skills-pipeline.svg`, regenerate their PNGs, and reference the PNGs in `README.md`.
 - Keep `docs/workflow.html` in sync with skill names, gates, and paths; it is the interactive workflow explorer. Test it in a browser or headless browser after changes.
+- Refresh `assets/pure-skills-explorer.gif` (animated preview shown at the top of `README.md`) when the explorer UI changes.
 - Keep `docs/agent-setup.md` accurate: it is the guide other agents follow to install this suite, so commands and agent IDs must match the current `skills` CLI.
 
 ## Editing workflow

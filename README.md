@@ -4,7 +4,9 @@ Portable, end-to-end software delivery skills for any Agent Skills–compatible 
 
 Designed for the open [Agent Skills specification](https://agentskills.io/specification): no required harness features, no hard-coded tools, and plain-file artifacts. Optional harness adapters add conveniences without changing the core workflow.
 
-![Pure Skills lifecycle at a glance — from empty directory to production](assets/pure-skills-pipeline.png)
+[![Animated preview of the Pure Skills interactive workflow explorer — switching entry doors and inspecting stages](assets/pure-skills-explorer.gif)](docs/workflow.html)
+
+*Animated preview — click to open the interactive workflow explorer.*
 
 ## Let your agent set it up
 
@@ -116,6 +118,8 @@ Harnesses that auto-select skills from descriptions will load `pure-flow` or `pu
 ## Interactive workflow explorer
 
 [**▶ Open the interactive workflow explorer**](docs/workflow.html) — click any stage, switch the entry door (**New build / Change existing / Repair**), or play the flow step by step. It is a single self-contained HTML file: open it in a browser, or serve `docs/` with GitHub Pages.
+
+[![Pure Skills lifecycle at a glance — from empty directory to production](assets/pure-skills-pipeline.png)](docs/workflow.html)
 
 Click any group below to inspect the gates, questions, and artifacts directly in this README:
 
