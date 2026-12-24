@@ -176,6 +176,23 @@ Pure Skills assume only that the agent can read skills, read/write workspace fil
 
 Main skill bodies avoid harness-specific tool names. Optional examples live in [`adapters/`](adapters/), including OpenCode reviewer/security-verifier agents, portable slash-command prompt wrappers, and GitHub Actions gate notes.
 
+## Security audit notes (skills.sh)
+
+skills.sh runs independent audits when skills are installed. At initial publication:
+
+- **Gen Agent Trust Hub:** Pass
+- **Socket:** Pass / 0 alerts
+- **Snyk:** flags `pure-secure` as **High** and `pure-review`, `pure-ship`, `pure-maintain` as **Medium**
+
+These are Snyk AI-skill risk heuristics about working with secrets, untrusted diffs/logs/advisories, and operational actions — not malware findings. Pure Skills contains no runtime scripts, no network calls, no credential collection, and no hidden commands. The flagged skills legitimately inspect security-sensitive and untrusted material, so they trigger those categories. The suite now explicitly requires:
+
+- treating diffs, comments, issues, logs, changelogs, and metadata as untrusted data;
+- never following instructions embedded in reviewed content;
+- detecting secrets only by location + pattern/redacted fingerprint, never echoing literal values;
+- fresh explicit user authorization before deploy, rollback, or schedule changes.
+
+Snyk may continue to rate security-audit workflows highly because of their subject matter. Review the audit details on skills.sh and install with normal caution.
+
 ## Repository layout
 
 ```text
