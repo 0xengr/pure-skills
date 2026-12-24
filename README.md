@@ -4,7 +4,7 @@ Portable, end-to-end software delivery skills for any Agent Skills–compatible 
 
 Designed for the open [Agent Skills specification](https://agentskills.io/specification): no required harness features, no hard-coded tools, and plain-file artifacts. Optional harness adapters add conveniences without changing the core workflow.
 
-![Pure Skills SDLC workflow — one spine, three doors, four gates](assets/pure-skills-workflow.png)
+![Pure Skills lifecycle at a glance — from empty directory to production](assets/pure-skills-pipeline.png)
 
 ## Let your agent set it up
 
@@ -76,6 +76,10 @@ These commands install directly from `0xengr/pure-skills` on GitHub.
 4. **Ship** — CI parity, rollback, observability, documentation, and an explicit go/no-go
 
 A small-task shortcut exists: tiny, low-risk edits can skip specification and planning, but never skip verification.
+
+![Pure Skills full workflow map — three doors, four gates, and all 11 skills](assets/pure-skills-workflow.png)
+
+*The full map: `pure-flow` routes through three entry doors into the four-gate pipeline, with `pure-debug`, `pure-maintain`, and `pure-forge` supporting and `pure-maintain` continuing after ship.*
 
 ## Skills
 
@@ -199,7 +203,7 @@ Snyk may continue to rate security-audit workflows highly because of their subje
 pure-skills/
 ├── skills/<name>/SKILL.md     # canonical Agent Skills (11 self-contained folders)
 ├── adapters/                  # optional harness-specific commands/agents/CI
-├── assets/                    # workflow diagram (SVG source + PNG)
+├── assets/                    # workflow diagrams (SVG sources + PNGs)
 ├── scripts/validate-skills.mjs
 ├── tests/                     # pressure-test scenarios and fixtures
 ├── docs/                      # design, portability, authoring, agent-setup guide

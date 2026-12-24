@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="920" viewBox="0 0 2000 920" role="img" aria-labelledby="title desc">
+  <title id="title">Pure Skills — SDLC at a glance</title>
+  <desc id="desc">Seven-stage Pure Skills pipeline from pure-grill through pure-ship, with four gates, three entry doors, and plain-file artifacts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="2000" y2="920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBF7EF"/>
+      <stop offset="0.55" stop-color="#F7F1E6"/>
+      <stop offset="1" stop-color="#F1E7D8"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#DCCDB8" opacity="0.55"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B9A88E"/>
+    </marker>
+  </defs>
+  <style>
+    .serif { font-family: "Noto Serif", "Liberation Serif", serif; }
+    .sans { font-family: "Noto Sans", "Liberation Sans", sans-serif; }
+    .sansb { font-family: "Noto Sans", "Liberation Sans", sans-serif; font-weight: 700; }
+    .label { font-family: "Montserrat", "Noto Sans", sans-serif; font-weight: 700; letter-spacing: 1.8px; }
+    .mono { font-family: "Liberation Mono", monospace; }
+  </style>
+
+  <rect width="2000" height="920" fill="url(#bg)"/>
+  <rect width="2000" height="920" fill="url(#dots)"/>
+  <circle cx="1880" cy="20" r="300" fill="#EAD9C4" opacity="0.38"/>
+  <circle cx="40" cy="900" r="260" fill="#E7D6C0" opacity="0.35"/>
+
+  <!-- Header -->
+  <rect x="100" y="66" width="46" height="6" rx="3" fill="#C15F3C"/>
+  <text x="100" y="108" class="label" font-size="17" fill="#B4532F">PURE SKILLS · SDLC AT A GLANCE</text>
+  <text x="100" y="180" class="serif" font-size="58" font-weight="700" fill="#211E1A">From empty directory to production.</text>
+  <text x="100" y="230" class="sans" font-size="25" fill="#665D52">One spine. Three doors. Four gates. Eleven portable skills for any Agent Skills harness.</text>
+
+  <!-- Install badge -->
+  <rect x="1340" y="128" width="560" height="58" rx="29" fill="#FFFBF4" stroke="#DCCCB5" stroke-width="1.5"/>
+  <circle cx="1372" cy="157" r="7" fill="#C15F3C"/>
+  <text x="1392" y="164" class="mono" font-size="20" fill="#3A342D">npx skills add 0xengr/pure-skills</text>
+
+  <!-- Gate 1 -->
+  <rect x="178" y="262" width="364" height="42" rx="21" fill="#F6E1D6" stroke="#DCA58E" stroke-width="1.5"/>
+  <text x="360" y="289" text-anchor="middle" class="label" font-size="15" fill="#8E4026">GATE 1 · INTENT</text>
+
+  <!-- Gate 2 -->
+  <rect x="696" y="262" width="348" height="42" rx="21" fill="#E3EDF5" stroke="#AFC4D6" stroke-width="1.5"/>
+  <text x="870" y="289" text-anchor="middle" class="label" font-size="15" fill="#365A7A">GATE 2 · EVIDENCE</text>
+
+  <!-- Gate 3 -->
+  <rect x="1208" y="262" width="364" height="42" rx="21" fill="#ECE6F3" stroke="#C8B9DB" stroke-width="1.5"/>
+  <text x="1390" y="289" text-anchor="middle" class="label" font-size="15" fill="#5C4878">GATE 3 · REVIEW &amp; SECURE</text>
+
+  <!-- Gate 4 -->
+  <rect x="1662" y="262" width="236" height="42" rx="21" fill="#E7EFE1" stroke="#B7C8A8" stroke-width="1.5"/>
+  <text x="1780" y="289" text-anchor="middle" class="label" font-size="15" fill="#48613A">GATE 4 · SHIP</text>
+
+  <!-- Stage cards -->
+  <!-- 1 pure-grill -->
+  <rect x="106" y="329" width="240" height="226" rx="20" fill="#E6D8C4" opacity="0.55"/>
+  <rect x="100" y="320" width="240" height="226" rx="20" fill="#FFFCF7" stroke="#E1D3BF" stroke-width="1.5"/>
+  <text x="126" y="357" class="mono" font-size="17" font-weight="700" fill="#B4532F">01</text>
+  <text x="126" y="401" class="mono" font-size="27" font-weight="700" fill="#A94E30">pure-grill</text>
+  <line x1="126" y1="420" x2="314" y2="420" stroke="#E8DCC9" stroke-width="1.5"/>
+  <text x="126" y="460" class="sans" font-size="19" fill="#4F4942">Grill one decision</text>
+  <text x="126" y="488" class="sans" font-size="19" fill="#4F4942">at a time</text>
+
+  <!-- 2 pure-plan -->
+  <rect x="366" y="329" width="240" height="226" rx="20" fill="#E6D8C4" opacity="0.55"/>
+  <rect x="360" y="320" width="240" height="226" rx="20" fill="#FFFCF7" stroke="#E1D3BF" stroke-width="1.5"/>
+  <text x="386" y="357" class="mono" font-size="17" font-weight="700" fill="#B4532F">02</text>
+  <text x="386" y="401" class="mono" font-size="27" font-weight="700" fill="#A94E30">pure-plan</text>
+  <line x1="386" y1="420" x2="574" y2="420" stroke="#E8DCC9" stroke-width="1.5"/>
+  <text x="386" y="460" class="sans" font-size="19" fill="#4F4942">Vertical slices +</text>
+  <text x="386" y="488" class="sans" font-size="19" fill="#4F4942">acceptance checks</text>
+
+  <path d="M 606 428 L 616 436 L 606 444" fill="none" stroke="#B9A88E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 3 pure-build -->
+  <rect x="626" y="329" width="240" height="226" rx="20" fill="#E6D8C4" opacity="0.55"/>
+  <rect x="620" y="320" width="240" height="226" rx="20" fill="#FFFCF7" stroke="#E1D3BF" stroke-width="1.5"/>
+  <text x="646" y="357" class="mono" font-size="17" font-weight="700" fill="#3F6487">03</text>
+  <text x="646" y="401" class="mono" font-size="27" font-weight="700" fill="#3F6487">pure-build</text>
+  <line x1="646" y1="420" x2="834" y2="420" stroke="#E8DCC9" stroke-width="1.5"/>
+  <text x="646" y="460" class="sans" font-size="19" fill="#4F4942">Failing test first</text>
+  <text x="646" y="488" class="sans" font-size="19" fill="#4F4942">walking skeleton</text>
+
+  <path d="M 866 428 L 876 436 L 866 444" fill="none" stroke="#B9A88E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 4 pure-verify -->
+  <rect x="886" y="329" width="240" height="226" rx="20" fill="#E6D8C4" opacity="0.55"/>
+  <rect x="880" y="320" width="240" height="226" rx="20" fill="#FFFCF7" stroke="#E1D3BF" stroke-width="1.5"/>
+  <text x="906" y="357" class="mono" font-size="17" font-weight="700" fill="#3F6487">04</text>
+  <text x="906" y="401" class="mono" font-size="27" font-weight="700" fill="#3F6487">pure-verify</text>
+  <line x1="906" y1="420" x2="1094" y2="420" stroke="#E8DCC9" stroke-width="1.5"/>
+  <text x="906" y="460" class="sans" font-size="19" fill="#4F4942">Fresh evidence</text>
+  <text x="906" y="488" class="sans" font-size="19" fill="#4F4942">before “done”</text>
+
+  <path d="M 1126 428 L 1136 436 L 1126 444" fill="none" stroke="#B9A88E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 5 pure-review -->
+  <rect x="1146" y="329" width="240" height="226" rx="20" fill="#E6D8C4" opacity="0.55"/>
+  <rect x="1140" y="320" width="240" height="226" rx="20" fill="#FFFCF7" stroke="#E1D3BF" stroke-width="1.5"/>
+  <text x="1166" y="357" class="mono" font-size="17" font-weight="700" fill="#6A5689">05</text>
+  <text x="1166" y="401" class="mono" font-size="27" font-weight="700" fill="#6A5689">pure-review</text>
+  <line x1="1166" y1="420" x2="1354" y2="420" stroke="#E8DCC9" stroke-width="1.5"/>
+  <text x="1166" y="460" class="sans" font-size="19" fill="#4F4942">Spec · standards ·</text>
+  <text x="1166" y="488" class="sans" font-size="19" fill="#4F4942">tests · security</text>
+
+  <path d="M 1386 428 L 1396 436 L 1386 444" fill="none" stroke="#B9A88E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 6 pure-secure -->
+  <rect x="1406" y="329" width="240" height="226" rx="20" fill="#E6D8C4" opacity="0.55"/>
+  <rect x="1400" y="320" width="240" height="226" rx="20" fill="#FFFCF7" stroke="#E1D3BF" stroke-width="1.5"/>
+  <text x="1426" y="357" class="mono" font-size="17" font-weight="700" fill="#6A5689">06</text>
+  <text x="1426" y="401" class="mono" font-size="27" font-weight="700" fill="#6A5689">pure-secure</text>
+  <line x1="1426" y1="420" x2="1614" y2="420" stroke="#E8DCC9" stroke-width="1.5"/>
+  <text x="1426" y="460" class="sans" font-size="19" fill="#4F4942">Threat model +</text>
+  <text x="1426" y="488" class="sans" font-size="19" fill="#4F4942">evidence-first audit</text>
+
+  <path d="M 1646 428 L 1656 436 L 1646 444" fill="none" stroke="#B9A88E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 7 pure-ship -->
+  <rect x="1666" y="329" width="240" height="226" rx="20" fill="#E6D8C4" opacity="0.55"/>
+  <rect x="1660" y="320" width="240" height="226" rx="20" fill="#FFFCF7" stroke="#E1D3BF" stroke-width="1.5"/>
+  <text x="1686" y="357" class="mono" font-size="17" font-weight="700" fill="#4F6B40">07</text>
+  <text x="1686" y="401" class="mono" font-size="27" font-weight="700" fill="#4F6B40">pure-ship</text>
+  <line x1="1686" y1="420" x2="1874" y2="420" stroke="#E8DCC9" stroke-width="1.5"/>
+  <text x="1686" y="460" class="sans" font-size="19" fill="#4F4942">Rollback · observe</text>
+  <text x="1686" y="488" class="sans" font-size="19" fill="#4F4942">explicit go / no-go</text>
+
+  <!-- Three doors -->
+  <text x="100" y="626" class="label" font-size="14" fill="#8A7F70">THREE DOORS</text>
+  <rect x="100" y="642" width="580" height="62" rx="15" fill="#FBF0E8" stroke="#E7C9B8" stroke-width="1.5"/>
+  <text x="126" y="681" class="sans" font-size="19" fill="#4F4942"><tspan class="sansb" fill="#A94E30">NEW BUILD</tspan>   empty directory → pure-grill</text>
+
+  <rect x="710" y="642" width="580" height="62" rx="15" fill="#EEF3F8" stroke="#C3D4E2" stroke-width="1.5"/>
+  <text x="736" y="681" class="sans" font-size="19" fill="#4F4942"><tspan class="sansb" fill="#365A7A">CHANGE</tspan>   feature / fix → pure-grill</text>
+
+  <rect x="1320" y="642" width="580" height="62" rx="15" fill="#F8ECEE" stroke="#E2BFC4" stroke-width="1.5"/>
+  <text x="1346" y="681" class="sans" font-size="19" fill="#4F4942"><tspan class="sansb" fill="#98444B">REPAIR</tspan>   bug / failing test → pure-debug</text>
+
+  <!-- Artifact spine -->
+  <rect x="100" y="736" width="1800" height="102" rx="18" fill="#FBF5EA" stroke="#E0D2BD" stroke-width="1.5"/>
+  <rect x="100" y="754" width="6" height="66" rx="3" fill="#C15F3C"/>
+  <text x="132" y="774" class="label" font-size="14" fill="#B4532F">ONE SPINE · PLAIN-FILE ARTIFACTS</text>
+  <text x="132" y="808" class="mono" font-size="19" fill="#4F4942">docs/PRODUCT.md · DESIGN.md · SECURITY.md · QUALITY.md · specs · plans · .pure/runs/&lt;id&gt;/</text>
+
+  <!-- Footer -->
+  <line x1="100" y1="872" x2="1900" y2="872" stroke="#DFD1BC" stroke-width="1.2"/>
+  <text x="100" y="902" class="sans" font-size="17" fill="#7A7064">Portable by default · optional harness adapters · MIT licensed</text>
+  <text x="1900" y="902" text-anchor="end" class="sans" font-size="17" fill="#7A7064">OpenCode · Claude Code · Codex · Cursor · any Agent Skills harness</text>
+</svg>

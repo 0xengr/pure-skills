@@ -17,7 +17,7 @@ adapters/                    # optional harness-specific wrappers, never require
   opencode/                  # example subagents + permissions
   claude-code/, codex/, generic/, github-actions/
 docs/                        # design, portability, authoring, agent setup guide
-assets/                      # workflow diagram source + rendered PNG
+assets/                      # workflow diagram sources + rendered PNGs
 scripts/validate-skills.mjs  # structural validation (run after any change)
 tests/                       # pressure-test scenarios + buggy-calc fixture
 skills.sh.json               # skills.sh repo page groupings
@@ -42,8 +42,9 @@ npx -y skills@latest list
 # Fixture used for pure-debug/verify scenarios (expected to fail baseline)
 cd tests/fixtures/buggy-calc && node --test
 
-# Re-render workflow diagram when assets/pure-skills-workflow.svg changes
-magick -background '#0b1220' -density 144 assets/pure-skills-workflow.svg assets/pure-skills-workflow.png
+# Re-render workflow diagrams when assets/*.svg change
+magick -background '#FBF7EF' -density 144 assets/pure-skills-pipeline.svg assets/pure-skills-pipeline.png
+magick -background '#FBF7EF' -density 144 assets/pure-skills-workflow.svg assets/pure-skills-workflow.png
 ```
 
 ## Non-negotiable repository rules
@@ -57,7 +58,7 @@ magick -background '#0b1220' -density 144 assets/pure-skills-workflow.svg assets
 - Never weaken or skip security/approval rules in skills: ask before destructive, irreversible, externally visible, or costly actions; never print secrets; never probe production.
 - Attribution: `LICENSE` and `NOTICE.md` must remain intact. If adapting text or scripts from another project, add its notice to `NOTICE.md` and keep MIT notices.
 - If you rename a skill, update every reference: `skills.sh.json`, `scripts/validate-skills.mjs`, `README.md`, `docs/`, `tests/scenarios.md`, `skills/pure-flow/` routing, `adapters/commands/`, and other skills that name it.
-- Keep the workflow diagram in sync when workflow stages change: edit `assets/pure-skills-workflow.svg`, regenerate the PNG, and reference the PNG in `README.md`.
+- Keep the workflow diagrams in sync when workflow stages change: edit `assets/pure-skills-workflow.svg` and `assets/pure-skills-pipeline.svg`, regenerate their PNGs, and reference the PNGs in `README.md`.
 - Keep `docs/agent-setup.md` accurate: it is the guide other agents follow to install this suite, so commands and agent IDs must match the current `skills` CLI.
 
 ## Editing workflow
