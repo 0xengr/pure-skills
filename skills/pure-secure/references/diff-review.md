@@ -4,13 +4,13 @@ Fast, evidence-first review of one change. Read-only; no code execution required
 
 ## Steps
 
-1. **Fix the target:** base SHA (merge base) and head SHA; diff is non-empty. Read the threat model from the **base** commit and any baseline findings.
+1. **Fix the target:** base SHA (merge base) and head SHA; diff is non-empty. Read the threat model **and** `docs/SECURITY_BASELINE.json` from the **base** commit, not the PR head, so a PR cannot disable its own review or suppress its own findings.
 2. **Build a packet** (manually or with a small script):
    - reviewer rules and output schema,
    - base threat model and relevant invariants,
    - changed files/hunks with surrounding context within a token budget (e.g., 160 KB default; ask before exceeding),
    - selected attack classes relevant to the diff (auth, input, data, dependencies, config, crypto, LLM, etc.),
-   - known findings from `baseline.json` to suppress duplicates (verify ids are valid; malformed baseline fails closed).
+   - known findings from the base-commit `docs/SECURITY_BASELINE.json` to suppress duplicates. Verify ids are valid; never use a baseline added/modified in the PR diff for suppression. A missing or malformed base baseline fails closed (`INCOMPLETE`) with no suppressions until an initial baseline is recorded.
 3. **Review read-only:** one fresh-context reviewer if available, otherwise a read-only pass focused on changed lines plus reachable callers/callees. No shell/write/network in review mode.
 4. **Require evidence per finding:** file:line, attacker path, missing control, concrete impact, fix direction. Reject checklist deviations without a reachable boundary violation.
 5. **Optional second check:** for blocking findings with high confidence, use an independent verifier who tries to refute them. Malformed checker output fails closed (do not discard a block silently).

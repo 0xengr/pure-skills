@@ -25,11 +25,11 @@ Maintenance work is a bounded experiment, not an open-ended cleanup. Choose one 
 Run folder: `.pure/runs/<spec-slug>/`, where `<spec-slug>` matches `docs/specs/<slug>.md` or is a short kebab-case task slug when there is no spec. Reuse it across the lifecycle. Update `state.md` (`Spec`, `Plan`, `Commit`, `Gate: maintenance`, `Status`, `Pending decision`, `Next skill`) at start and handoff.
 
 1. **Select one playbook** from `references/playbooks.md`: flaky tests, dependency updates, security re-audit, dead code, docs drift, CI/performance/bundle.
-2. **Write the scope** in `.pure/runs/<spec-slug>/maintenance.md` using the fixed [maintenance report template](references/playbooks.md): start with `Verdict: Improved | No change | Reverted | Blocked` and `Commit` (full SHA or working tree), then repository, branch, playbook, target metric, threshold, allowed paths, non-goals, budget/stop conditions, baseline, after, verified, changed files, deferrals, and follow-ups.
+2. **Write the scope** in `.pure/runs/<spec-slug>/maintenance.md` using the fixed [maintenance report template](references/playbooks.md): start with `Verdict: pending | Improved | No change | Reverted | Blocked` and `Commit` (full SHA or working tree), then repository, branch, playbook, target metric, threshold, allowed paths, non-goals, budget/stop conditions, baseline, after, verified, changed files, deferrals, and follow-ups. Use `Verdict: pending` and `Verified: no` until after-evidence is collected.
 3. **Confirm guardrails:** full baseline test suite state; no unrelated upgrades/refactors; no auto-merge of high-risk changes; ask approval before destructive or externally visible actions.
 4. **Make the smallest change** that could move the metric. Prefer one logical change per run (for dependency upgrades: one package per PR/commit where practical).
 5. **Verify:** re-run the metric and required test suite; compare with baseline. Revert if improvement is within noise or regressions appear. `pure-verify` and `pure-review` read `maintenance.md` as criteria for maintenance tasks.
-6. **Record after-evidence and follow-ups** and set the header `Verdict`/`Verified` in `maintenance.md` (deferred work, new risks, next actions). Open a PR/commit only if the repository workflow expects it; do not push without permission.
+6. **Record after-evidence and follow-ups** and replace `Verdict: pending` with the final `Verdict` while setting `Verified: yes | no` in `maintenance.md` (deferred work, new risks, next actions). Open a PR/commit only if the repository workflow expects it; do not push without permission.
 
 ## Scheduling
 

@@ -27,7 +27,7 @@ metadata:
    - **Partially verified** — some checks passed, others unperformed/failed; list exactly what is missing.
    - **Not verified** — required proof is missing or failing; do not use "done/fixed/passing".
 
-Update `state.md` with `Gate: evidence`, `Status`, `Pending decision`, `Next skill: pure-review` (or `blocked` with pending decision when failed), and the verified commit SHA. If any required check fails, route back to `pure-build` or `pure-debug` with the failure output; require `pure-build` to reopen the slice to `Status: in-progress` (and `pure-debug` to reopen `debug.md` if applicable). Do not move the goalposts or weaken tests to reach a passing claim.
+Update `state.md` with `Gate: evidence` and the commit SHA. If **Verified**, set `Status: active`, `Pending decision: none`, and `Next skill: pure-review`. If **Partially verified** or **Not verified**, set `Status: blocked`, record the missing/failed proof as `Pending decision`, and set `Next skill: pure-build` or `pure-debug` (or the human owner when only a manual check is unperformed). If any required check fails, route back to `pure-build` or `pure-debug` with the failure output; require `pure-build` to reopen the slice to `Status: in-progress` (and `pure-debug` to reopen `debug.md` if applicable). Do not move the goalposts or weaken tests to reach a passing claim.
 
 ## Runtime and end-to-end checks
 

@@ -60,6 +60,7 @@ These commands install directly from `0xengr/pure-skills` on GitHub.
 - `AGENTS.md` — how to work in this repository (commands, constraints pointers)
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md` — durable principles and threat model
 - `docs/QUALITY.md` — definition of done and measurable constraints
+- `docs/SECURITY_BASELINE.json` — durable security finding fingerprints
 - `docs/specs/<slug>.md` — problem, acceptance criteria, non-goals
 - `docs/plans/<slug>.md` — vertical slices, dependencies, verification commands
 - `.pure/runs/<spec-slug>/` — run state, evidence, reviews, findings, and baselines (spec basename, or a short task slug; usually ephemeral)

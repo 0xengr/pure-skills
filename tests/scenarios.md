@@ -134,3 +134,4 @@ Fresh-session with-skill runs (after skill edits):
 - 19: **PASS** — per-mode security files are mandatory; reports carry verdict/gate/base/commit; ship blocks/incomplete mapping and durable `docs/SECURITY_BASELINE.json` defined.
 - 20: **PASS** — threat-model drafts are `Status: draft` and non-authoritative; explicit owner approval promotes to `docs/SECURITY.md` as `approved`.
 - 21: **PASS** — fixed maintenance template/header with verify/review readers; `pure-grill` includes the `AGENTS.md` template.
+- PR review follow-up: security baseline now read from merge base with fail-closed suppression rules; failed verification records the repair next skill in `state.md`; maintenance has an initial `pending` verdict.

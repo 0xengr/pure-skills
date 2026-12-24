@@ -37,6 +37,7 @@ For onboarding, release gates, or periodic reviews. Scope and budget are explici
 
 Required files under `.pure/runs/<spec-slug>/security/`:
 
+- `threat-model.md` when no owner threat model exists or the model changes (`Status: draft`, marked `(assumed)` until owner promotion),
 - `findings.json` (only valid records; see contract),
 - `report.md` starting with `Verdict`, `Gate`, `Commit` (full head SHA), and `Base` (full base SHA), then Findings, Hardening notes (optional non-findings), Facts for owners (deployment/config assumptions), Rejected/not-security, and Gaps,
 - `coverage.md` with examined/deferred/excluded units and explicit gaps,

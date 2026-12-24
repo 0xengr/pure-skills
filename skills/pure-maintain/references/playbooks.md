@@ -4,12 +4,12 @@ Each playbook is bounded to one run. Always record baseline → change → after
 
 ## Maintenance report template
 
-Write `.pure/runs/<spec-slug>/maintenance.md`. The report starts with `Verdict` and `Commit`; `pure-verify` and `pure-review` read this file for maintenance tasks.
+Write `.pure/runs/<spec-slug>/maintenance.md`. The report starts (after its title heading) with `Verdict` and `Commit`; start with `Verdict: pending` and `Verified: no`, then replace `pending` after collecting after-evidence. `pure-verify` and `pure-review` read this file for maintenance tasks.
 
 ```markdown
 # Maintenance: <playbook>
 
-Verdict: Improved | No change | Reverted | Blocked
+Verdict: pending | Improved | No change | Reverted | Blocked
 Commit: <full sha or working tree>
 Repository: <path>
 Branch: <branch>

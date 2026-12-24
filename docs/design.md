@@ -24,7 +24,7 @@ task → pure-flow ─ existing change ─→ pure-grill → pure-plan → pure-
 
 ## Gates
 
-- **Intent gate:** approved spec/acceptance criteria before non-trivial implementation.
+- **Intent gate:** spec and plan on disk show `Status: approved` with acceptance criteria before non-trivial implementation.
 - **Evidence gate:** red → green proof, then fresh full verification.
 - **Review gate:** independent review and security pass with capped fix loop.
 - **Ship gate:** CI parity, rollback, observability, documentation, explicit go/no-go.

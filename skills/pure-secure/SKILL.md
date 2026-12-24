@@ -107,7 +107,7 @@ Required files under `.pure/runs/<spec-slug>/security/`:
 - `findings.json` — diff, audit, and verify-findings modes (an empty array when clean); see [finding contract](references/finding-contract.md).
 - `threat-model.md` — threat-model mode (draft/update proposal, `Status: draft`; owner promotes).
 - `architecture.md` and `coverage.md` — audit mode.
-- `baseline.json` snapshot in the run folder plus the durable baseline at `docs/SECURITY_BASELINE.json` — diff, audit, and verify-findings modes. Keep stable fingerprints there.
+- `baseline.json` snapshot in the run folder plus the durable baseline at `docs/SECURITY_BASELINE.json` — diff, audit, and verify-findings modes. Keep stable fingerprints there. Only verified findings that are owner-accepted residual risk or verified remediated may enter the durable baseline; never add open critical/high, `needs_validation`, or unverified candidates. Update the durable baseline only after verification, and diff review reads it from the merge base so a PR cannot suppress its own findings.
 
 ## Verdict and gate mapping
 
